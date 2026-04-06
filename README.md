@@ -7,8 +7,8 @@ Submitted by Tal Delmonte and Tamar Levenstein.
 [Phase 1: Design and Build the Database](#phase-1-design-and-build-the-database)
 -  [Introduction](#introduction)
 -  [system characterization](#system-characterization)
--  ERD (Entity-Relationship Diagram)
--  DSD (Data Structure Diagram)
+-  [ERD (Entity-Relationship Diagram)](#erd-entity-relationship-diagram)
+-  [DSD (Data Structure Diagram)](#dsd-data-structure-diagram)
 - SQL Scripts
 - Data
 -Backup
@@ -47,7 +47,7 @@ Overall, the system is designed to provide a structured and efficient solution f
 ### system characterization
 These images represent the system administrator screens, which allow full management and control over all system data and operations.
 #### Dashboard Screen 
-Provides an overview of the system, including total bookings, customers, and general system stאוatistics.
+Provides an overview of the system, including total bookings, customers, and general system statistics.
 <img width="1757" height="795" alt="image" src="https://github.com/user-attachments/assets/506c3cf4-7d1e-4656-b0d9-350fde7b7647" />
 #### Customer Management Screen
 Allows viewing, adding, and updating customer details.
@@ -55,7 +55,7 @@ Allows viewing, adding, and updating customer details.
 #### Bookings Management Screen 
 Provides access to all bookings, including updating status and linking to customers and flights.
 <img width="1878" height="745" alt="image" src="https://github.com/user-attachments/assets/99e9e612-f6d1-411b-8b01-0575e7ccf31f" />
-#### Flights Management Scree
+#### Flights Management Screen
 Enables managing flights, including departure and arrival information.
 <img width="1938" height="610" alt="image" src="https://github.com/user-attachments/assets/2251244d-d1d6-4838-85d7-a58f417325dd" />
 #### Destination Management Screen
@@ -75,6 +75,48 @@ Provides access to payment details and tracking of transactions.
 <img width="1867" height="633" alt="image" src="https://github.com/user-attachments/assets/71c53f89-affc-40e2-b3f3-8308cb517da9" />
 
 Below is a link to the SkyBound system: https://skybound-travel-manager-149859389193.us-west1.run.app
+###  ERD (Entity-Relationship Diagram)    
+![ERD Diagram](Stage1/ERD_DSD_Diagrams/ERD.png)  
+###  DSD (Data Structure Diagram)   
+![DSD Diagram](Stage1/ERD_DSD_Diagrams/DSD1.png)
+
+###  SQL Scripts  
+Provide the following SQL scripts:  
+- **Create Tables Script** - The SQL script for creating the database tables is available in the repository:  
+
+📜 **[View `create_tables.sql`](Stage1/scripts/createTables.sql)**  
+
+- **Insert Data Script** - The SQL script for insert data to the database tables is available in the repository:  
+
+📜 **[View `insert_tables.sql`](Stage1/scripts/insertsTables.sql)**  
+ 
+- **Drop Tables Script** - The SQL script for droping all tables is available in the repository:  
+
+📜 **[View `drop_tables.sql`](Stage1/scripts/dropTables.sql)**  
+
+- **Select All Data Script**  - The SQL script for selectAll tables is available in the repository:  
+
+📜 **[View `selectAll_tables.sql`](Stage1/scripts/selectAll.sql)**
+
+###  Data  
+####  First tool: using [mockaro](https://www.mockaroo.com/) to create csv file
+#####  Entering a data to Customer table
+-   id scope 1-500
+📜[View `Customer_data.csv`](Stage1/mockarooFiles/Customer.csv)
+#####  Entering a data to TravelPack table
+-   id scope 1-500
+📜[View `TravelPack_data.csv`](Stage1/mockarooFiles/TravelPack.csv)
+#####   Entering a data to Pilot table
+📜[View `pilot_data.csv`](Stage1/mockarooFiles/pilot.csv)
+
+<img width="883" height="235" alt="image" src="https://github.com/user-attachments/assets/cbd1c392-c732-4f90-8ba9-e3b06d033333" />
+<img width="791" height="322" alt="image" src="https://github.com/user-attachments/assets/c67dcdaa-56c5-441d-8645-daad46a2bba3" />
+
+results for  the command `SELECT COUNT(*) FROM Apotropus;`:
+<img width="136" height="88" alt="image" src="https://github.com/user-attachments/assets/f2fbc22d-2a00-4c01-b1a9-3c8dc9f07c97" />
+
+
+
 
 
 

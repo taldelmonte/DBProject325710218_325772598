@@ -9,9 +9,10 @@ Submitted by Tal Delmonte and Tamar Levenstein.
 -  [system characterization](#system-characterization)
 -  [ERD (Entity-Relationship Diagram)](#erd-entity-relationship-diagram)
 -  [DSD (Data Structure Diagram)](#dsd-data-structure-diagram)
-- SQL Scripts
-- Data
--Backup
+-  [SQL Scripts](#sql-scripts)  
+-  [Data](#data)
+-  [Backup](#backup)
+
 
 
 ## Phase 1: Design and Build the Database
@@ -100,13 +101,14 @@ Provide the following SQL scripts:
 
 ###  Data  
 ####  First tool: using [mockaro](https://www.mockaroo.com/) to create csv file
-#####  Entering a data to Customer table
--   id scope 1-500
-📜[View `Customer_data.csv`](Stage1/mockarooFiles/Customer.csv)
-#####  Entering a data to TravelPack table
--   id scope 1-500
+- #####  Entering a data to Customer table
+     Group Number  scope 1-500
+📜 [View `Customer_data.csv`](Stage1/mockarooFiles/Customer.csv)
+- #####  Entering a data to TravelPack table
+  Group Number  scope 1-500
 📜[View `TravelPack_data.csv`](Stage1/mockarooFiles/TravelPack.csv)
-#####   Entering a data to Pilot table
+- #####   Entering a data to Pilot table
+    Group Number  scope 1-500
 📜[View `pilot_data.csv`](Stage1/mockarooFiles/pilot.csv)
 
 <img width="883" height="235" alt="image" src="https://github.com/user-attachments/assets/cbd1c392-c732-4f90-8ba9-e3b06d033333" />
@@ -114,6 +116,61 @@ Provide the following SQL scripts:
 
 results for  the command `SELECT COUNT(*) FROM Apotropus;`:
 <img width="136" height="88" alt="image" src="https://github.com/user-attachments/assets/f2fbc22d-2a00-4c01-b1a9-3c8dc9f07c97" />
+
+####  Second tool: using external file to insert data
+- #####  Entering a data to Aircraft and Destenition tables
+    Groups Number  scope 1-20
+📜[View `DataImportFiles.sql`](Stage1/DataImportFiles/insert.sql)
+
+####  Third tool: using python to create csv file
+#####  Script python: 📜[View `Script_python.py`](Stage1/Programing/insertScript.py)
+
+- #####  Entering a data to Aircraft table
+   Groups Number  scope 21-500
+📜[View `AircrftOutput.csv`](Stage1/Programing/aircrft_output.csv)
+
+- #####  Entering a data to Destenition table
+  Groups Number  scope 21-500
+📜[View `AircrftOutput.csv`](Stage1/Programing/aircrft_output.csv)
+
+- #####  Entering a data to Booking table
+  Groups Number  scope 1-20,000
+📜[View `BookingOutput.csv`](Stage1/Programing/booking_output.csv)
+
+- #####  Entering a data to Flight table
+  Groups Number  scope 1-500
+📜[View `FlightOutput.csv`](Stage1/Programing/flight_output.csv)
+
+- #####  Entering a data to Payment table
+  Groups Number  scope 1-20,000
+📜[View `PaymentOutput.csv`](Stage1/Programing/payment_output.csv)
+
+- #####  Entering a data to Operates table
+  The Operates table defines the association between flights and pilots by linking Flight IDs with Pilot IDs.  
+  The data was derived from existing system entities to ensure consistency and realistic relationships.
+  The table contains 748 rows. 📜[View `OperatesOutput.csv`](Stage1/Programing/operates_output.csv)
+  
+- #####  Entering a data to Partof table
+  The Partof table defines the association between Package ID and Destination ID.  
+  The data was derived from existing system entities to ensure consistency and realistic relationships.  
+  The table contains 1,536 rows.📜[View `PartofOutput.csv`](Stage1/Programing/partof_output.csv)
+
+  ### Backup
+  backups files are kept with the date of the backup:
+  📜[View `BackupFolder`](Stage1/Backup)
+  
+
+  
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -158,6 +158,13 @@ results for  the command `SELECT COUNT(*) FROM Apotropus;`:
   ### Backup
   backups files are kept with the date of the backup:
   📜[View `BackupFolder`](Stage1/Backup)
+
+  <img width="891" height="719" alt="image" src="https://github.com/user-attachments/assets/17ab128c-6845-45a9-a32d-49e0ee3541bf" />
+
+  <img width="740" height="353" alt="Screenshot 2026-04-07 145014" src="https://github.com/user-attachments/assets/da44ec2a-9989-46aa-aa67-d8ac3fcbfc41" />
+  
+
+
   
 
   

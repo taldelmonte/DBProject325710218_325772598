@@ -74,8 +74,11 @@ Enables managing aircraft details such as model, type, and seat capacity.
 #### Payment Management Screen 
 Provides access to payment details and tracking of transactions.
 <img width="1867" height="633" alt="image" src="https://github.com/user-attachments/assets/71c53f89-affc-40e2-b3f3-8308cb517da9" />
-
+#### Customer Screen 
+<img width="2079" height="920" alt="image" src="https://github.com/user-attachments/assets/d2c2903e-7c1b-496e-b921-76366549388a" />
+<img width="1812" height="1149" alt="image" src="https://github.com/user-attachments/assets/80c9ee6b-664b-4a79-a708-557108925e63" />
 Below is a link to the SkyBound system: https://skybound-travel-manager-149859389193.us-west1.run.app
+
 ###  ERD (Entity-Relationship Diagram)    
 ![ERD Diagram](Stage1/ERD_DSD_Diagrams/ERD.png)  
 ###  DSD (Data Structure Diagram)   
@@ -159,9 +162,19 @@ results for  the command `SELECT COUNT(*) FROM Apotropus;`:
   backups files are kept with the date of the backup:
   📜[View `BackupFolder`](Stage1/Backup)
 
+  
+  backups:
+  
   <img width="891" height="719" alt="image" src="https://github.com/user-attachments/assets/17ab128c-6845-45a9-a32d-49e0ee3541bf" />
 
   <img width="740" height="353" alt="Screenshot 2026-04-07 145014" src="https://github.com/user-attachments/assets/da44ec2a-9989-46aa-aa67-d8ac3fcbfc41" />
+
+  
+restores:
+
+<img width="2302" height="156" alt="image" src="https://github.com/user-attachments/assets/90cba5d3-c8a5-482e-9dce-9ae0866971d2" />
+
+  
   
 
 

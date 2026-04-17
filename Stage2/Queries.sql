@@ -2,6 +2,10 @@
 -- Select Queries
 -- =========================================
 
+-------------------------------------------------
+-- Query 1: VIP Customers Report
+-------------------------------------------------
+
 SELECT DISTINCT c.firstname, c.lastname, c.email
 FROM customer c
          JOIN booking b ON c.customerid = b.customerid
@@ -10,8 +14,6 @@ FROM customer c
 WHERE d.city = 'London'
   AND EXTRACT(YEAR FROM f.arrivaldate) = 2027;
 
--------------------------------------------------
--- Query 1:
 -------------------------------------------------
 
 SELECT firstname, lastname, email
@@ -32,7 +34,7 @@ WHERE customerid IN (
 );
 
 -------------------------------------------------
--- Query 2:
+-- Query 2: Experienced Pilots on Boeing Aircraft
 -------------------------------------------------
 
 SELECT DISTINCT p.fullname, p.experienceyears
@@ -61,7 +63,7 @@ WHERE p.status = 'Active'
 ORDER BY p.experienceyears DESC;
 
 -------------------------------------------------
--- Query 3:
+-- Query 3: Top 5 Most Profitable Travel Packages
 -------------------------------------------------
 
 SELECT tp.packagename, SUM(pay.amount) AS total_revenue
@@ -89,7 +91,7 @@ ORDER BY total_revenue DESC
     LIMIT 5;
 
 -------------------------------------------------
--- Query 4:
+-- Query 4: Low Occupancy Flights Alert (Profitability Risk)
 -------------------------------------------------
 
 SELECT f.flightid,
@@ -120,7 +122,7 @@ ORDER BY confirmed_passengers ASC
 
 
 -------------------------------------------------
--- Query 5:
+-- Query 5: Best Value Packages (Long Duration & Low Cost)
 -------------------------------------------------
 
 SELECT packagename, startdate, enddate, price,
@@ -132,7 +134,7 @@ ORDER BY price ASC
     LIMIT 10;
 
 -------------------------------------------------
--- Query 6:
+-- Query 6: Pilot Workload Analysis
 -------------------------------------------------
 
 SELECT p.fullname, p.licensenumber, COUNT(o.flightid) AS assigned_flights
@@ -144,7 +146,7 @@ GROUP BY p.pilotid, p.fullname, p.licensenumber
 ORDER BY assigned_flights DESC
 
 -------------------------------------------------
--- Query 7:
+-- Query 7: Top 5 Most Profitable Countries
 -------------------------------------------------
 
 SELECT c.country, SUM(pay.amount) AS total_money_spent
@@ -157,7 +159,7 @@ ORDER BY total_money_spent DESC
     LIMIT 5;
 
 -------------------------------------------------
--- Query 8:
+-- Query 8: Customer Flight Search Engine (Smart Filter)
 -------------------------------------------------
 
 SELECT org.city AS origin_city,

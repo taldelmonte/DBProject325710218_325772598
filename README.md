@@ -208,7 +208,10 @@ The subquery approach is easier to understand logically, but:
   
 Conclusion:both approaches return the same result, but the JOIN-based solution is preferred in this case due to better performance and optimization in relational databases.
 
-<img width="2005" height="1263" alt="image" src="https://github.com/user-attachments/assets/c33010ce-07bc-4e50-a5a2-82761b5aba42" />
+
+
+#### Query 2
+
 
 
 

@@ -208,14 +208,60 @@ The subquery approach is easier to understand logically, but:
   
 Conclusion:both approaches return the same result, but the JOIN-based solution is preferred in this case due to better performance and optimization in relational databases.
 
+<img width="2014" height="1262" alt="image" src="https://github.com/user-attachments/assets/85daf98b-4b28-4981-9472-27a825c66d3c" />
 
 
 #### Query 2
+This query retrieves active pilots with more than 10 years of experience who have operated flights using Boeing aircraft.
+The result includes the pilot’s full name and years of experience, ordered from highest to lowest experience.
+The query combines data from the Pilot, Operates, Flight, and Aircraft tables.
+
+JOIN-Based Version:this version uses JOIN operations to connect pilots to their flights and aircraft.
+It directly filters pilots based on aircraft type and returns matching results.
+
+EXISTS-Based Version:this version uses a subquery with EXISTS.
+For each pilot, it checks whether there exists at least one flight they operated with a Boeing aircraft.
+
+Efficiency Comparison:In this specific case, the EXISTS-based approach is often more efficient because:
+- It only checks for the existence of a matching record
+- It can stop searching as soon as a match is found
+- It avoids creating large intermediate join results
+
+The JOIN-based approach:
+- Retrieves all matching combinations before filtering
+- May process more data than necessary
+
+Conclusion:both queries return the same result, but in this case the EXISTS-based solution is generally preferred, as it is more efficient when only checking for existence rather than retrieving full joined data.
+
+<img width="2005" height="1261" alt="image" src="https://github.com/user-attachments/assets/b420bf06-e5ca-423b-85d4-ce0bec5184f4" />
 
 
+#### Query 3
+This query retrieves the top 5 travel packages that generated the highest revenue.
+The revenue is calculated as the total sum of payments for bookings that are not cancelled.
+The result includes the package name and total revenue, ordered from highest to lowest.
+The query combines data from TravelPackage, Booking, and Payment tables.
 
+JOIN-Based Version:this version uses JOIN operations to connect packages with bookings and payments.
+It calculates the total revenue using SUM and groups the results by package.
 
-  
+Subquery-Based Version:this version uses a correlated subquery.
+For each package, it calculates the total revenue by running a subquery that sums payments for that specific package.
+
+Efficiency Comparison:in this specific case, the JOIN-based approach is more efficient because:
+- The aggregation (SUM) is calculated once per group using GROUP BY
+- It avoids repeated calculations
+- It processes all data in a single execution plan
+
+The subquery-based approach:
+- Recalculates the SUM for each package separately
+- Performs repeated scans on Booking and Payment tables
+- Is less efficient, especially with large datasets
+- 
+Conclusion:both queries return the same result, but the JOIN-based solution is preferred in this case due to better performance and reduced redundant computations.
+
+  <img width="2016" height="1269" alt="image" src="https://github.com/user-attachments/assets/c8d0f370-daa1-464f-b452-f8e1f0ad76db" />
+
 
   
 

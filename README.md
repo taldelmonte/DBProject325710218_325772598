@@ -12,6 +12,10 @@ Submitted by Tal Delmonte and Tamar Levenstein.
 -  [SQL Scripts](#sql-scripts)  
 -  [Data](#data)
 -  [Backup](#backup)
+  
+[Phase 2: Queries and constraints](#phase-2-Queries-and-constraints)
+-  [Queries](#Queries)
+
 
 
 
@@ -174,8 +178,38 @@ restores:
 
 <img width="2302" height="156" alt="image" src="https://github.com/user-attachments/assets/90cba5d3-c8a5-482e-9dce-9ae0866971d2" />
 
+
+
+## Phase 2: Queries and constraints
+### Queries
+In this section, we present 8 complex SELECT queries that demonstrate advanced SQL usage, including aggregate functions, nested subqueries, JOIN operations, filtering, grouping, and ordering.
+The queries are designed to extract meaningful insights from the database and reflect real-world use cases of the system.
+
+The queries are implemented in the file:📜 **[View `Queries.sql`](Stage2/Queries.sql)** 
+
+#### Query 1
+This query retrieves customers who booked flights to London in the year 2027.
+The result includes the customer’s first name, last name, and email address.
+The query combines data from multiple tables: Customer, Booking, Flight, and Destination, and applies filters based on destination city and arrival year.
+
+JOIN-Based Version: this version uses JOIN operations to connect all related tables in a single query.
+It directly links customers to their bookings, flights, and destinations.
+
+Subquery-Based Version:this version uses nested subqueries with IN conditions.Each step filters data gradually:first flights, then bookings, and finally customers.
+
+Efficiency Comparison:in this specific case, the JOIN-based approach is more efficient because:
+- It retrieves all related data in a single execution plan
+- It allows the database optimizer to reduce redundant scans
+- It performs better on large datasets due to index optimization
+
+The subquery approach is easier to understand logically, but:
+- It may cause repeated table scans
+- It is generally less efficient for large-scale data retrieval
   
-  
+Conclusion:both approaches return the same result, but the JOIN-based solution is preferred in this case due to better performance and optimization in relational databases.
+
+<img width="2005" height="1263" alt="image" src="https://github.com/user-attachments/assets/c33010ce-07bc-4e50-a5a2-82761b5aba42" />
+
 
 
   

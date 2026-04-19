@@ -263,7 +263,80 @@ Conclusion:both queries return the same result, but the JOIN-based solution is p
   <img width="2016" height="1269" alt="image" src="https://github.com/user-attachments/assets/c8d0f370-daa1-464f-b452-f8e1f0ad76db" />
 
 
+#### Query 4
+This query identifies flights with low occupancy, meaning flights with fewer than 20 confirmed passengers.
+The result includes flight ID, origin city, destination city, total number of seats, and number of confirmed passengers.
+The query combines data from Flight, Destination, Aircraft, and Booking tables.
+
+JOIN-Based Version:this version uses JOIN operations to connect all related tables.
+It calculates the number of confirmed passengers using COUNT and filters results using HAVING.
+
+Subquery-Based Version:this version uses multiple correlated subqueries.
+For each flight, it retrieves: origin and destination cities,seat count number of confirmed passengers
+Each value is calculated separately using subqueries.
+
+Efficiency Comparison:in this specific case, the JOIN-based approach is significantly more efficient because:
+- All data is processed in a single grouped query
+- The COUNT calculation is performed once per flight
+- It avoids repeated access to the same tables
+
+The subquery-based approach:
+- Executes multiple subqueries for each flight
+- Recalculates the passenger count multiple times
+- Performs many repeated scans on the Booking table
   
+Conclusion:both queries return the same result, but the JOIN-based solution is clearly preferred in this case due to much better performance and reduced redundancy.
+
+<img width="2019" height="1266" alt="image" src="https://github.com/user-attachments/assets/e9796751-3ac2-4898-a43d-a43af080af67" />
+
+
+#### Query 5
+This query retrieves travel packages that offer the best value based on long duration and low price.
+The result includes the package name, start and end dates, price, and calculated duration in days.
+The query filters packages that:
+- Last more than 7 days
+- Cost less than 1500
+The duration of each package is calculated by subtracting the start date from the end date.
+Finally, the results are sorted by price in ascending order, and only the top 10 cheapest packages are returned.
+
+<img width="1999" height="1259" alt="image" src="https://github.com/user-attachments/assets/c4a5e4b6-fec5-4b01-b83c-4498081004c7" />
+
+
+#### Query 6
+This query analyzes pilot workload by counting the number of flights assigned to each pilot during the month of November.
+The result includes the pilot’s full name, license number, and the total number of assigned flights.
+The query combines data from the Pilot, Operates, and Flight tables.
+It filters flights based on the departure month (November), groups the results by pilot, and calculates the number of flights using the COUNT function.
+Finally, the results are sorted in descending order to highlight the pilots with the highest workload.
+
+<img width="2014" height="1231" alt="image" src="https://github.com/user-attachments/assets/e1f6efc0-2c30-498d-9ba5-b5733a3078c9" />
+
+
+#### Query 7
+This query identifies the top 5 countries whose customers generated the highest total revenue.
+The result includes the country and the total amount of money spent by customers from that country.
+The query combines data from the Customer, Booking, and Payment tables.
+It considers only confirmed bookings, groups the data by country, and calculates the total revenue using the SUM function.
+Finally, the results are sorted in descending order, and only the top 5 countries are returned.
+
+<img width="2006" height="1214" alt="image" src="https://github.com/user-attachments/assets/7b51b4f3-cd2a-4d08-960b-1fa1500ad309" />
+
+
+#### Query 8
+This query acts as a smart flight search engine that retrieves available flights based on specific filters.
+The result includes the origin city, destination city, departure date and time, and the calculated flight duration.
+The query combines data from the Flight and Destination tables and filters flights that:
+- Have a destination in France
+- Depart between 06:00 and 12:00
+- Are scheduled for the current date or later
+The flight duration is calculated by subtracting the departure date and time from the arrival date and time.
+Finally, the results are sorted by flight duration in ascending order, showing the shortest flights first.
+
+<img width="2015" height="1232" alt="image" src="https://github.com/user-attachments/assets/4bd898a9-a047-405e-9e22-3c5d0de0ee38" />
+
+
+
+
 
 
 

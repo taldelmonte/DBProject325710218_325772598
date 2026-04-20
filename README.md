@@ -16,6 +16,7 @@ Submitted by Tal Delmonte and Tamar Levenstein.
 [Phase 2: Queries and constraints](#phase-2-Queries-and-constraints)
 -  [Queries SELECT](#Queries-select)
 -  [Queries UPDATE](#Queries-update)
+-  [Queries DELETE](#Queries-delete)
 
 
 
@@ -401,6 +402,74 @@ After the update:
 
 <img width="1989" height="1231" alt="image" src="https://github.com/user-attachments/assets/531606ff-67db-4ac6-8fcd-a883bb9f4d59" />
 
+
+### Queries DELETE
+In this section, we present 3 complex DELETE queries that remove data from the database based on business rules and logical conditions.
+The queries demonstrate the use of JOIN operations, subqueries, and temporal conditions to ensure safe and meaningful data deletion.
+The delete queries are implemented in the file:📜 **[View `QueriesDELETE.sql`](Stage2/DELETE.sql)**
+
+
+#### Query 1
+This query deletes bookings that are associated with flights whose destination country is France.
+The query uses a JOIN between the booking, flight, and destination tables to identify relevant records.
+Only bookings linked to flights arriving in France are removed from the system.
+
+Before the update:
+
+<img width="1989" height="1222" alt="image" src="https://github.com/user-attachments/assets/727653f9-1018-4ba1-af47-fdf7daa982db" />
+
+
+running:
+
+<img width="2017" height="1266" alt="image" src="https://github.com/user-attachments/assets/fd2fb9a9-0fb2-41e6-871f-94f138cc3795" />
+
+
+After the update:
+
+<img width="2000" height="1234" alt="image" src="https://github.com/user-attachments/assets/369b689b-2dfe-4d57-ae57-1a84367db4ad" />
+
+
+#### Query 2
+This query deletes pilots who have not operated any flights in the last 8 months.
+The query uses a subquery with a JOIN between the operates and flight tables to check pilot activity history.
+If a pilot has not participated in any flight operations within the defined time period, their record is deleted.
+This ensures that inactive pilots are removed from the system.
+
+Before the update:
+
+<img width="2014" height="1270" alt="image" src="https://github.com/user-attachments/assets/05b9fabf-017e-415a-ac76-6808cf526e8c" />
+
+
+running:
+
+<img width="2000" height="1224" alt="image" src="https://github.com/user-attachments/assets/2ef99113-374e-40b7-bc0d-22ff25dfcf3b" />
+
+
+After the update:
+
+<img width="1998" height="1232" alt="image" src="https://github.com/user-attachments/assets/6de9ff95-3360-4a22-83b6-5fe12f0ae4ee" />
+
+
+
+#### Query 3
+This query deletes aircraft that have not been used in any flight during the last 3 years.
+The query checks each aircraft against the FLIGHT table using a NOT EXISTS condition combined with a date filter.
+If no flights are found for a given aircraft within the defined time period, the aircraft is removed from the database.
+This reflects a real-world scenario where unused aircraft are removed from active records to optimize system efficiency and maintain data relevance.
+
+Before the update:
+
+<img width="2013" height="1232" alt="image" src="https://github.com/user-attachments/assets/b0550103-a05d-4d5d-a481-0d24d90b8a0b" />
+
+
+running:
+
+<img width="2016" height="1253" alt="image" src="https://github.com/user-attachments/assets/a29e2bd5-d3aa-4b97-8c4d-296f8ba64b40" />
+
+
+After the update:
+
+<img width="2013" height="1269" alt="image" src="https://github.com/user-attachments/assets/861dee71-b651-4a55-b551-d30fb2e148a4" />
 
 
 

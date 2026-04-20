@@ -476,7 +476,7 @@ After the update:
 
 
 ### Rollback & Commit
-
+The Rollback & Commit queries are implemented in the file:📜 **[View `QueriesRollback&Commit.sql`](Stage2/Rollback&Commit.sql)**
 BEGIN starts a transaction.
 It marks the point where a group of SQL operations is treated as a single unit.
 Without BEGIN, each SQL command is executed immediately and independently.

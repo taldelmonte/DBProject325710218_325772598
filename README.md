@@ -186,7 +186,7 @@ restores:
 In this section, we present 8 complex SELECT queries that demonstrate advanced SQL usage, including aggregate functions, nested subqueries, JOIN operations, filtering, grouping, and ordering.
 The queries are designed to extract meaningful insights from the database and reflect real-world use cases of the system.
 
-The queries are implemented in the file:📜 **[View `Queries.sql`](Stage2/Queries.sql)** 
+The select queries are implemented in the file:📜 **[View `QueriesSELECT.sql`](Stage2/Queries.sql)** 
 
 #### Query 1
 This query retrieves customers who booked flights to London in the year 2027.
@@ -339,7 +339,8 @@ Finally, the results are sorted by flight duration in ascending order, showing t
 ### Queries UPDATE
 In this section, we present 3 complex UPDATE queries that modify the database based on advanced conditions.
 The queries demonstrate the use of subqueries, JOIN operations, date filtering, and logical conditions in order to update data in a meaningful and realistic way.
-The update queries are implemented in the file:
+The update queries are implemented in the file:📜 **[View `QueriesUPDATE.sql`](Stage2/UPDATE.sql)** 
+
 
 #### Query 1
 This query updates the status of pilots who have not operated any flights in the last 6 months.

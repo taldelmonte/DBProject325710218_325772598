@@ -440,7 +440,7 @@ This ensures that inactive pilots are removed from the system.
 
 Before the update:
 
-<img width="2014" height="1270" alt="image" src="https://github.com/user-attachments/assets/05b9fabf-017e-415a-ac76-6808cf526e8c" />
+<img width="2010" height="1233" alt="Screenshot 2026-04-20 221611" src="https://github.com/user-attachments/assets/70819386-d25b-44ab-96bf-748332785633" />
 
 
 running:

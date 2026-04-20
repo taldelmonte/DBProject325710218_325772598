@@ -17,6 +17,9 @@ Submitted by Tal Delmonte and Tamar Levenstein.
 -  [Queries SELECT](#Queries-select)
 -  [Queries UPDATE](#Queries-update)
 -  [Queries DELETE](#Queries-delete)
+-  [Rollback & Commit](#Rollback-&-Commit)
+
+
 
 
 
@@ -472,8 +475,53 @@ After the update:
 <img width="2013" height="1269" alt="image" src="https://github.com/user-attachments/assets/861dee71-b651-4a55-b551-d30fb2e148a4" />
 
 
+### Rollback & Commit
 
+BEGIN starts a transaction.
+It marks the point where a group of SQL operations is treated as a single unit.
+Without BEGIN, each SQL command is executed immediately and independently.
+With BEGIN, changes are temporary until they are explicitly saved or cancelled.
 
+COMMIT permanently saves all changes made during the transaction.
+After COMMIT, the changes become final and cannot be undone.
+
+ROLLBACK cancels all changes made during the transaction and restores the database to its previous state before BEGIN.
+
+#### rollback:
+This section demonstrates the use of the ROLLBACK command in SQL.
+An UPDATE was executed on the AIRCRAFT table, increasing the number of seats for a specific aircraft (ID 4) from 260 to 270.
+After verifying the change, a ROLLBACK command was executed, which reverted the database back to its original state.
+The final result shows that the seat count returned to 260, proving that the changes were not permanently saved.
+
+Before rollback & update:
+
+<img width="986" height="1224" alt="image" src="https://github.com/user-attachments/assets/3f92d320-9946-4215-b0bc-eeff4371f712" />
+
+running rollback:
+
+<img width="978" height="1237" alt="image" src="https://github.com/user-attachments/assets/379d2a9e-ef79-48ec-8b2e-466af8e33272" />
+
+After rollback:
+
+<img width="983" height="1240" alt="image" src="https://github.com/user-attachments/assets/221193b3-37a2-40eb-a395-3fcc0ab9f609" />
+
+#### commit:
+This section demonstrates the use of the COMMIT command in SQL.
+An UPDATE was executed on the PILOT table, increasing the experience years of a specific pilot.
+After the update, the new value was verified (experience years = 13).
+Then, a COMMIT command was executed to permanently save the changes in the database.
+
+Before commit & update:
+
+<img width="977" height="1269" alt="image" src="https://github.com/user-attachments/assets/1f4d2570-8ab8-4736-92a0-dbfb978dc15c" />
+
+running commit:
+
+<img width="988" height="1272" alt="image" src="https://github.com/user-attachments/assets/c8ea285b-bbfe-4ed0-9ae2-8b3a16cdfc3c" />
+
+After commit:
+
+<img width="972" height="1231" alt="image" src="https://github.com/user-attachments/assets/3f2e2761-16e5-45e2-9fe2-3e617b00a26f" />
 
 
 

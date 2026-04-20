@@ -14,7 +14,8 @@ Submitted by Tal Delmonte and Tamar Levenstein.
 -  [Backup](#backup)
   
 [Phase 2: Queries and constraints](#phase-2-Queries-and-constraints)
--  [Queries](#Queries)
+-  [Queries SELECT](#Queries-select)
+-  [Queries UPDATE](#Queries-update)
 
 
 
@@ -181,7 +182,7 @@ restores:
 
 
 ## Phase 2: Queries and constraints
-### Queries
+### Queries SELECT
 In this section, we present 8 complex SELECT queries that demonstrate advanced SQL usage, including aggregate functions, nested subqueries, JOIN operations, filtering, grouping, and ordering.
 The queries are designed to extract meaningful insights from the database and reflect real-world use cases of the system.
 
@@ -335,6 +336,69 @@ Finally, the results are sorted by flight duration in ascending order, showing t
 <img width="2015" height="1232" alt="image" src="https://github.com/user-attachments/assets/4bd898a9-a047-405e-9e22-3c5d0de0ee38" />
 
 
+### Queries UPDATE
+In this section, we present 3 complex UPDATE queries that modify the database based on advanced conditions.
+The queries demonstrate the use of subqueries, JOIN operations, date filtering, and logical conditions in order to update data in a meaningful and realistic way.
+The update queries are implemented in the file:
+
+#### Query 1
+This query updates the status of pilots who have not operated any flights in the last 6 months.
+The query identifies pilots whose IDs do not appear in recent flight operations by using a subquery that joins the operates and flight tables.
+Only flights with a departure date within the last 6 months are considered.
+If a pilot has no such activity, their status is updated to 'Inactive'.
+
+Before the update:
+
+<img width="1985" height="1217" alt="Screenshot 2026-04-20 205818" src="https://github.com/user-attachments/assets/afc34268-ddf8-438f-844c-74fc5b97ca0c" />
+
+
+running:
+
+<img width="2016" height="1270" alt="Screenshot 2026-04-20 210008" src="https://github.com/user-attachments/assets/8ac416bd-af70-4d24-b620-419842e7d198" />
+
+
+After the update:
+
+<img width="1992" height="1221" alt="image" src="https://github.com/user-attachments/assets/c75e4f91-472e-499a-9502-5f0a573249c3" />
+
+
+#### Query 2
+This query increases the price of travel packages that are highly demanded.
+It identifies packages that have more than 5 confirmed bookings by using a subquery with GROUP BY and HAVING.
+For these packages, the price is increased by 20%.
+
+Before the update:
+
+<img width="2009" height="1265" alt="image" src="https://github.com/user-attachments/assets/07192ee0-46a8-4280-8586-c4c402d659bd" />
+
+
+running:
+
+<img width="2016" height="1252" alt="image" src="https://github.com/user-attachments/assets/46667549-e1a9-4433-bca8-6b975c600a50" />
+
+
+After the update:
+
+<img width="1880" height="1245" alt="image" src="https://github.com/user-attachments/assets/8ce9f05e-1a86-45e1-9939-c1f7d77f5290" />
+
+#### Query 3
+This query increases payment amounts by 10% for bookings associated with flights scheduled between September 1, 2026 and September 10, 2026.
+The query first identifies relevant bookings using a JOIN between booking and flight tables, filtered by a specific date range.
+It then updates the corresponding payment records using a subquery.
+
+Before the update:
+
+<img width="1994" height="1336" alt="image" src="https://github.com/user-attachments/assets/9fa8917b-b6e1-4012-a720-caf173d81746" />
+
+
+running:
+
+<img width="1988" height="1236" alt="image" src="https://github.com/user-attachments/assets/02618b21-275f-4cdb-84dc-a0ca60d51044" />
+
+
+After the update:
+
+<img width="1989" height="1231" alt="image" src="https://github.com/user-attachments/assets/531606ff-67db-4ac6-8fcd-a883bb9f4d59" />
 
 
 

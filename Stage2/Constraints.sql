@@ -4,45 +4,48 @@
 -- ==========================================
 
 -- ---------------------------------------------------------
--- Constraint 1: Travel Package Price Validation
--- Description: Ensures that a travel package price cannot be a negative number.
+-- Constraint 1: Flight Route Validation
+-- Description: Ensures that a flight's origin and destination are different. 
+-- This prevents data entry errors where a flight starts and ends at the same city.
 -- ---------------------------------------------------------
 
--- 1. Adding the constraint to the table
-ALTER TABLE travelpackage
-    ADD CONSTRAINT chk_package_price CHECK (price >= 0);
+-- 1. Adding the constraint
+ALTER TABLE FLIGHT 
+ADD CONSTRAINT chk_flight_destinations CHECK (OriginDestinationID != FinalDestinationID);
 
--- 2. Query to trigger the error (Run this to take a screenshot for the report)
--- This INSERT will FAIL because the price is -100.
-INSERT INTO travelpackage (packagename, startdate, enddate, price)
-VALUES ('Error Package', '2026-06-01', '2026-06-10', -100);
-
-
--- ---------------------------------------------------------
--- Constraint 2: Pilot Experience Validation
--- Description: Ensures that a pilot's years of experience cannot be negative.
--- ---------------------------------------------------------
-
--- 1. Adding the constraint to the table
-ALTER TABLE pilot
-    ADD CONSTRAINT chk_experience_years CHECK (experienceyears >= 0);
-
--- 2. Query to trigger the error (Run this to take a screenshot for the report)
--- This INSERT will FAIL because the experience years value is -5.
-INSERT INTO pilot (fullname, phone, licensenumber, experienceyears, status)
-VALUES ('Test Pilot', '0501234567', 'ZZ-000', -5, 'Active');
+-- 2. Failure Query (Run to trigger error for report)
+-- This will FAIL because Origin and Destination IDs are both set to 1.
+INSERT INTO FLIGHT (FlightID, DepartureDate, DepartureTime, ArrivalDate, ArrivalTime, AircraftID, OriginDestinationID, FinalDestinationID) 
+VALUES (9999, '2026-01-01', '10:00:00', '2026-01-01', '12:00:00', 1, 1, 1);
 
 
 -- ---------------------------------------------------------
--- Constraint 3: Aircraft Seat Count Validation
--- Description: Ensures that an aircraft must have at least 1 seat (greater than 0).
+-- Constraint 2: Payment Amount Minimum Value
+-- Description: Ensures that any recorded payment must be greater than zero. 
+-- While package prices are checked, the actual payment record needs its own validation.
 -- ---------------------------------------------------------
 
--- 1. Adding the constraint to the table
-ALTER TABLE aircraft
-    ADD CONSTRAINT chk_seat_count CHECK (seatcount > 0);
+-- 1. Adding the constraint
+ALTER TABLE PAYMENT 
+ADD CONSTRAINT chk_payment_amount CHECK (Amount > 0);
 
--- 2. Query to trigger the error (Run this to take a screenshot for the report)
--- This INSERT will FAIL because the seat count is 0.
-INSERT INTO aircraft (aircrafttype, model, manufactureyear, seatcount)
-VALUES ('Boeing', 'Test Model', 2026, 0);
+-- 2. Failure Query (Run to trigger error for report)
+-- This will FAIL because the payment amount is 0.
+INSERT INTO PAYMENT (PaymentID, Payment_method, Amount, PaymentDate) 
+VALUES (9999, 'Credit Card', 0, '2026-01-01');
+
+
+-- ---------------------------------------------------------
+-- Constraint 3: Pilot Experience Non-Negative Check
+-- Description: Ensures that the 'ExperienceYears' field for a pilot cannot 
+-- contain a negative number.
+-- ---------------------------------------------------------
+
+-- 1. Adding the constraint
+ALTER TABLE PILOT 
+ADD CONSTRAINT chk_pilot_experience CHECK (ExperienceYears >= 0);
+
+-- 2. Failure Query (Run to trigger error for report)
+-- This will FAIL because ExperienceYears is -2.
+INSERT INTO PILOT (PilotID, FullName, Phone, LicenseNumber, ExperienceYears, Status) 
+VALUES (9999, 'Test Pilot', '0501234567', 'ZZ-999', -2, 'Active');

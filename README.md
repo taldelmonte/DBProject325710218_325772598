@@ -570,14 +570,73 @@ Attempt to enter data that violates the constraint:
 <img width="2005" height="1213" alt="image" src="https://github.com/user-attachments/assets/f826d2ed-3246-426b-91ff-e2270287ec8e" />
 
 
+#### Index
+The Index queries are implemented in the file:📜 **[View `QueriesIndex.sql`](Stage2/Index.sql)**
+#### Index 1
+This index was created on the City column in the DESTINATION table.
+It improves performance for queries that filter destinations by city name.
+Before adding the index, the query performed a full table scan (Seq Scan), which required checking all rows.
+After adding the index, the database used an Index Scan, allowing it to quickly locate matching rows.
+As a result, the execution time was reduced.
 
+Before the index:
 
+<img width="2016" height="1274" alt="image" src="https://github.com/user-attachments/assets/c1e64c69-c540-4eec-81a8-4ff1f45210bc" />
 
+Creating the index:
 
+<img width="2006" height="1281" alt="image" src="https://github.com/user-attachments/assets/b393520f-f243-4ca1-9fad-e499a3fcddec" />
 
+After the index:
 
+<img width="2013" height="1282" alt="image" src="https://github.com/user-attachments/assets/2bb62f38-f85c-4e1a-8294-ae42e5fde2b1" />
 
+Results:
+You can see that after adding the index, the database switched from using a serial scan (Seq Scan) to an index scan (Bitmap Index Scan). As a result, the system directly accessed the relevant rows without scanning 466 unnecessary rows, and the time decreased from 0.132ms to 0.096ms, which led to an improvement in execution time and a decrease in the load on the buffers.
 
+#### Index 2
+This index was created on the Status column in the BOOKING table.
+It optimizes queries that filter bookings by their status (e.g., Confirmed).
+Before the index, the query scanned the entire table.
+After the index was added, the database used the index to directly access relevant rows.
+This significantly improves performance, especially for large datasets.
+
+Before the index:
+
+<img width="2010" height="1260" alt="image" src="https://github.com/user-attachments/assets/1647b0a2-8b73-4373-a417-7356e10f79e6" />
+
+Creating the index:
+
+<img width="2005" height="1276" alt="image" src="https://github.com/user-attachments/assets/e00bb699-1fff-4bd3-af55-af2e07504b47" />
+
+After the index:
+
+<img width="2019" height="1248" alt="image" src="https://github.com/user-attachments/assets/22bf477e-dfea-4d17-b4f5-3706b017a9c8" />
+
+Results:
+You can see that after adding the index, the database switched from using a serial scan (Seq Scan) to an index scan (Bitmap Index Scan). As a result, the system directly accessed the relevant rows without scanning 9,435 unnecessary rows, and the execution time decreased significantly from 10.554ms to 0.986ms. This represents a major improvement in performance and a substantial reduction in the CPU and I/O resources required to filter the results
+
+#### Index 3
+This index was created on the DepartureDate column in the FLIGHT table.
+It improves performance for queries that filter flights based on date ranges.
+Before the index, the database performed a sequential scan.
+After adding the index, it used an index-based search, reducing the number of rows scanned.
+This results in faster query execution when filtering by date.
+
+Before the index:
+
+<img width="2000" height="1269" alt="image" src="https://github.com/user-attachments/assets/452afa83-fb63-4181-a450-be6721dd1543" />
+
+Creating the index:
+
+<img width="2011" height="1241" alt="image" src="https://github.com/user-attachments/assets/74d07395-ee43-490a-8a44-75a9dd2717d9" />
+
+After the index:
+
+<img width="2012" height="1266" alt="image" src="https://github.com/user-attachments/assets/1438c73a-9b05-4ae0-8f3e-a134fbe62346" />
+
+Results:
+You can see that after adding the index, the database switched from using a serial scan (Seq Scan) to an index scan (Bitmap Index Scan). As a result, the system directly accessed the relevant rows without scanning 30 unnecessary rows that didn't meet the date criteria. The execution time decreased from 0.546ms to 0.104ms, demonstrating that the index is highly effective for range-based queries, leading to better execution performance and a more efficient planning process.
 
 
 

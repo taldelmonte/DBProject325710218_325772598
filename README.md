@@ -17,7 +17,7 @@ Submitted by Tal Delmonte and Tamar Levenstein.
 -  [Queries SELECT](#Queries-select)
 -  [Queries UPDATE](#Queries-update)
 -  [Queries DELETE](#Queries-delete)
--  [Rollback & Commit](#Rollback-&-commit)
+-  [Rollback & Commit](#rollback--commit)
 -  [Constraint](#constraint)
 
 
@@ -477,7 +477,7 @@ After the update:
 
 
 ### Rollback & Commit
-The Rollback & Commit queries are implemented in the file:📜 **[View `QueriesRollback&Commit.sql`](Stage2/Rollback&Commit.sql)**
+The Rollback & Commit queries are implemented in the file:📜 **[View `QueriesRollback&Commit.sql`](Stage2/RollbackCommit.sql)**
 BEGIN starts a transaction.
 It marks the point where a group of SQL operations is treated as a single unit.
 Without BEGIN, each SQL command is executed immediately and independently.

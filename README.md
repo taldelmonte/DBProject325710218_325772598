@@ -19,6 +19,8 @@ Submitted by Tal Delmonte and Tamar Levenstein.
 -  [Queries DELETE](#Queries-delete)
 -  [Rollback & Commit](#rollback--commit)
 -  [Constraint](#constraint)
+-  [Index](#index)
+
 
 
 

@@ -17,7 +17,8 @@ Submitted by Tal Delmonte and Tamar Levenstein.
 -  [Queries SELECT](#Queries-select)
 -  [Queries UPDATE](#Queries-update)
 -  [Queries DELETE](#Queries-delete)
--  [Rollback & Commit](#Rollback-&-Commit)
+-  [Rollback & Commit](#Rollback-&-commit)
+-  [Constraint](#constraint)
 
 
 
@@ -525,10 +526,48 @@ After commit:
 
 
 
+### Constraint
+The Constraint queries are implemented in the file:📜 **[View `QueriesConstraint.sql`](Stage2/Constraints.sql)**
+#### Constraint 1
+This constraint ensures that a flight cannot have the same origin and destination.
+By enforcing that OriginDestinationID and FinalDestinationID must be different, the system prevents invalid flight routes where a flight starts and ends in the same location.
+This improves data integrity and avoids logical errors in flight scheduling.
+
+Introducing and running the constraint: 
+
+<img width="2009" height="1282" alt="image" src="https://github.com/user-attachments/assets/048d60b7-2b38-48e3-9dac-f5bb69a90063" />
+
+Attempt to enter data that violates the constraint:
+
+<img width="1375" height="976" alt="image" src="https://github.com/user-attachments/assets/db3c7c09-36b6-4112-b239-c43f0f15299c" />
 
 
+#### Constraint 2
+This constraint ensures that every payment recorded in the system has a positive value.
+By restricting the Amount field to values greater than zero, the system prevents invalid transactions such as zero or negative payments.
+This guarantees financial data consistency and reflects real-world payment behavior.
+
+Introducing and running the constraint: 
+
+<img width="2017" height="1260" alt="image" src="https://github.com/user-attachments/assets/b4381db2-7c89-4ed1-9026-a2abee49330e" />
+
+Attempt to enter data that violates the constraint:
+
+<img width="1936" height="1228" alt="image" src="https://github.com/user-attachments/assets/d1f5a0c4-1089-49f1-a44c-1f9f93023b22" />
 
 
+#### Constraint 3
+This constraint ensures that a pilot's experience cannot be negative.
+By enforcing ExperienceYears >= 0, the system prevents incorrect data entry that could result in unrealistic or invalid pilot records.
+This maintains logical correctness and reliability of pilot information.
+
+Introducing and running the constraint: 
+
+<img width="1989" height="1256" alt="image" src="https://github.com/user-attachments/assets/8b0c0d09-65b6-464b-b881-0e56ea5049c2" />
+
+Attempt to enter data that violates the constraint:
+
+<img width="2005" height="1213" alt="image" src="https://github.com/user-attachments/assets/f826d2ed-3246-426b-91ff-e2270287ec8e" />
 
 
 

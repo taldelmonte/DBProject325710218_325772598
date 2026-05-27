@@ -649,7 +649,8 @@ You can see that after adding the index, the database switched from using a seri
 ### Decisions made for integration
 
 ### ERD Reverse Engineering Algorithm
-
+Database Reverse Engineering is the process of analyzing an existing physical database or logical schema (DSD) to reconstruct its high-level conceptual model (ERD). In this project, we systematically analyzed the integrated system's tables, columns, and constraints to rebuild the unified Entity-Relationship Diagram.
+The ERD reverse engineering algorithm is implemented in the file:📜 **[View `ERD Reverse Engineering Algorithm`](Stage3/ERD Reverse Engineering Algorithm.pdf)**
 .
 
 

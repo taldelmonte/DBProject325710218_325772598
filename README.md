@@ -21,11 +21,10 @@ Submitted by Tal Delmonte and Tamar Levenstein.
 -  [Constraint](#constraint)
 -  [Index](#index)
 
-
-
-
-
-
+[Phase 3: Integration and Views](#phase-3-Integration-and-Views)
+-  [ERD & DSD](#erd--dsd)
+-  [Decisions made for integration](#decisions-made-for-integration)
+-  [ERD Reverse Engineering Algorithm](erd-reverse-engineering-algorithm)
 
 ## Phase 1: Design and Build the Database
 ### Introduction
@@ -643,7 +642,13 @@ You can see that after adding the index, the database switched from using a seri
 
 
 
+## Phase 3: Integration and Views
+### ERD & DSD
 
+
+### Decisions made for integration
+
+### ERD Reverse Engineering Algorithm
 
 .
 

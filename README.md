@@ -25,6 +25,8 @@ Submitted by Tal Delmonte and Tamar Levenstein.
 -  [ERD & DSD](#erd--dsd)
 -  [Decisions made for integration](#decisions-made-for-integration)
 -  [ERD Reverse Engineering Algorithm](erd-reverse-engineering-algorithm)
+-  [Integration Process and Command Breakdown](integration-process-and-command-breakdown)
+
 
 ## Phase 1: Design and Build the Database
 ### Introduction
@@ -650,7 +652,36 @@ You can see that after adding the index, the database switched from using a seri
 
 ### ERD Reverse Engineering Algorithm
 Database Reverse Engineering is the process of analyzing an existing physical database or logical schema (DSD) to reconstruct its high-level conceptual model (ERD). In this project, we systematically analyzed the integrated system's tables, columns, and constraints to rebuild the unified Entity-Relationship Diagram.
-The ERD reverse engineering algorithm is implemented in the file:📜 **[View `ERD Reverse Engineering Algorithm`](Stage3/ERD Reverse Engineering Algorithm.pdf)**
-.
+The ERD reverse engineering algorithm is implemented in the file:📜 **[View `ERD Reverse Engineering Algorithm`](Stage3/ERD Reverse Engineering Algorithm.pdf)**.
 
+### Integration Process and Command Breakdown
+The data integration process was executed directly on my database, DBSKY, which was chosen to serve as the unified and integrated database for the project. To import the data from the second database (NEWDB) smoothly and without errors, we followed a structured engineering pipeline for every entity:
+- Key Shifting and Data Preparation (in NEWDB): As a preliminary step, we executed centralized UPDATE queries within the second system to modify the IDs representing Primary Keys (PK) and Foreign Keys (FK). This numerical shift (such as adding +500 or +20,000) was performed to guarantee that during data migration and merging, no duplicate key conflicts would arise against existing records in DBSKY.
+- Structural Expansion and Table Alteration (in DBSKY): In the second phase, we added new columns to my tables in DBSKY that existed in the other team's system but were missing in ours. This allowed us to expand the entities and align them fully with the unified and integrated ERD.
+- Data Migration via the dblink Component: In the final phase, we initialized and utilized the dblink extension within DBSKY to extract data directly from the remote NEWDB, factoring in the shifted keys and applying the appropriate business logic required for each specific table.
+
+#### Agents Table
+In our original system (DBSKY), there was no entity dedicated to managing travel agents, whereas the second system managed agents comprehensively and linked them directly to bookings. As part of the decision to adopt the unified ERD, it was decided to build this entity from scratch in our integrated system as a new independent parent table.
+
+Since this table did not exist in our database at all, we recreated it in our local system and adopted its exact structure from the second database without adding or modifying any specific columns. At this stage, it is worth noting that there was no risk of record collisions or duplicates with our existing data, simply because this is a completely new table in the unified system. For this reason, the agent keys were migrated within their original numerical range without requiring a prior key-shifting process.
+
+The data migration process itself was executed by utilizing the dblink component, which queried the agents list from NEWDB and inserted them directly into the newly created table in DBSKY. To guarantee a safe execution of the command and prevent errors in case of repeated script runs, an ON CONFLICT (agent_id) DO NOTHING clause was implemented into the query logic.
+
+#### Customer Table
+In our original system (DBSKY), the customer table already contained most of the core fields, including the customer ID, name, phone, email, country, and passport number. However, during the integration phase with the second system (NEWDB), we identified that we were missing the birth date field (birth_date), which was required and mandatory according to the unified and integrated ERD.
+
+To adapt our local structure, we executed schema alteration commands (DDL) within DBSKY. As part of these commands, we added the new birth_date column and defined it as nullable at this stage so as not to block existing records in the table. In addition, we expanded our existing phone and passport number fields to VARCHAR(50) and completely dropped the original phone check constraint (chk_cust_phone). These changes were essential in order to prevent input length truncation errors and to allow a smooth import of phone numbers and passport formats coming from the merged system, which often included hyphens and varied formats.
+
+Since our customer table was already populated with local data, there was a realistic risk of primary key collisions if an imported customer from NEWDB shared an identical identifier with an webpage customer in DBSKY. To neutralize this risk, a preliminary data preparation phase was performed on the source server (NEWDB), where we executed an UPDATE query that shifted all primary keys (customer_id) and their dependent foreign keys by a numerical offset of +500. This shift completely cleared the lower identifier range for our existing data and prevented any key duplication errors during the merger.
+
+During the data migration phase, we utilized the dblink component to pull the shifted customer records from NEWDB. Throughout the INSERT command, we performed a full field alignment and injected a default value of 'Unknown' into the country field for the imported customers, since this specific data attribute was not maintained in their system. Finally, an ON CONFLICT (customerid) DO NOTHING clause was integrated at the end of the query to guarantee script stability and prevent crashes during repeated executions.
+
+#### Booking Table
+In our original system (DBSKY), the booking table was used to record basic data regarding the purchase of flights and travel packages by customers. In contrast, the second system (NEWDB) managed an expanded data section that tracked the actual number of travelers associated with each booking, and also linked each booking record directly to the travel agent who handled it.
+
+To maintain the integrity of this shared information and align our database with the architecture of the unified ERD, we executed schema alteration commands (DDL) within DBSKY. As part of these commands, we expanded our local table and added two new columns: the passenger count field (travelers_count) and the handling agent identifier field (agent_id). Both fields were defined as nullable at this initial stage so as not to block existing bookings in our system, which did not contain this data originally.
+
+Since the booking table in DBSKY was already populated with a large volume of records, there was a significant risk of primary key collisions against the imported booking records. To resolve this, the data preparation phase on the source server (NEWDB) included a massive numerical shift: we executed UPDATE queries there that pushed all booking primary keys (booking_id) by a numerical offset of +20,000. Concurrently, we also shifted the foreign keys for the customers and travel packages associated with these bookings by +500 to maintain referential integrity after the merger.
+
+During the data migration phase, the dblink component was utilized to pull the shifted records from NEWDB and insert them into the expanded table in DBSKY. The fields were mapped precisely, and the shifted foreign keys were imported smoothly thanks to the prior structural changes. Finally, an ON CONFLICT (bookingid) DO NOTHING clause was integrated at the end of the query to guarantee stable and safe script execution without any duplicate key errors.
 

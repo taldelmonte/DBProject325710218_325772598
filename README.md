@@ -749,5 +749,41 @@ The operational authorization table serves as a relation table linking pilots to
 During the practical integration phase, no new data was streamed into this table since it represents internal operational connections exclusive to our company. The foreign key records pointing to existing flight and pilot identifiers maintained their original integrity, without any need to apply shift mechanisms or external migration queries.
 
 ### Creation of Database Views
+The views are implemented in the file:📜 **[View `Views.sql`](Stage3/Views.sql)**.
+
+#### Creating the view in our database-
+This view consolidates data from three core legacy tables to present a centralized overview of customer travel package purchases. At the single-record level, the view displays critical transactional details for every purchase, including booking information (ID, date, and statuses like Pending or Confirmed), the purchasing customer's identity (ID and full name), and the specific package selected (ID, marketing name such as Asian Adventure, and total price). By utilizing the booking table as the central link connecting these entities, this view enables the marketing and sales departments to directly monitor which customer purchased which package and track its current fulfillment status, eliminating the need to write complex join queries for routine data retrieval.
+
+<img width="1287" height="1037" alt="Screenshot 2026-05-28 180518" src="https://github.com/user-attachments/assets/0ecdf5f2-0bbf-4bca-9c5a-b529492129c4" />
+
+#### Creating the view in the database we received-
+This view consolidates data from three core financial tables of the acquired sector to provide a centralized overview of billing statuses and customer cash flow. At the single-record level, the view displays critical transactional details for every captured payment, including financial transaction data (payment ID, exact amount, timestamp, and collection statuses like Paid, Pending, or Failed), the linked booking ID, and the full identity of the purchasing customer (ID, first name, and last name). By establishing this direct link, the collection and accounting departments can perform targeted audits on the sector's revenue, identify financial failures in real time, and track exactly which customer paid for which booking without needing to execute complex cross-reference queries.
+
+<img width="1553" height="1066" alt="image" src="https://github.com/user-attachments/assets/cba77d26-d971-4f9b-a85f-d36a2d9e9f24" />
 
 ### Execution of Queries on Views
+The Queries on Views are implemented in the file:📜 **[View `QueriesViews.sql`](Stage3/QueriesViews.sql)**.
+
+#### Creating the Queries in our database-
+##### Query 1 
+This query filters and evaluates high-value confirmed transactions from the created view. It retrieves the booking ID, the customer's full name, the package name, and its price for all records where the booking status is finalized (Confirmed) and the package price exceeds 1500 units. The results are sorted in descending order by price, providing management and client relations teams with immediate visibility into the top-tier premium transactions for further operational tracking and dedicated service.
+
+<img width="1511" height="820" alt="image" src="https://github.com/user-attachments/assets/d88e70a0-aa80-41d7-83ce-5bbcd64d7aa8" />
+
+##### Query 2 
+This query generates an analytical summary report to assess the overall sales performance of each travel package within the original sector. By grouping the view's data by the package name (GROUP BY), the query applies aggregate functions to calculate the total number of orders placed for each package (COUNT) and the cumulative revenue generated (SUM of the package price). The output is sorted in descending order by total revenue, allowing operations and marketing managers to instantly identify the most profitable and popular packages across the organization.
+
+<img width="1464" height="443" alt="image" src="https://github.com/user-attachments/assets/c415abfd-5467-4591-bf1e-6bf31cb3d333" />
+
+#### Creating the Queries in the database we received-
+##### Query 1 
+This query targets and isolates high-value failed financial transactions within the acquired sector's view. It retrieves the payment ID, exact transaction amount, linked booking ID, and the customer's full name for all records where the payment status is explicitly marked as 'Failed' and the transaction value exceeds 1000 units. The output is sorted in descending order by the amount, providing the collections department with an immediate action list to resolve high-priority billing and clearance issues.
+
+<img width="1548" height="827" alt="image" src="https://github.com/user-attachments/assets/6b620825-cdf0-4ae4-a448-028a4a50b3aa" />
+
+##### Query 2 
+This query generates an executive financial summary report analyzing the distribution of revenue across different transaction states. By grouping the consolidated data by payment status (GROUP BY), the query utilizes aggregate functions to count the total number of transactions within each category (COUNT) and calculate the cumulative revenue generated (SUM). The results are ordered by total revenue in descending order, offering the accounting department an instant overview of successfully realized cash flow (Paid) versus outstanding or pending balances (Pending).
+
+<img width="1445" height="378" alt="image" src="https://github.com/user-attachments/assets/c8a6fdfc-500e-4784-bcf2-9d79afa638a9" />
+
+

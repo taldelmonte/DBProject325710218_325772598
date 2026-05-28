@@ -26,6 +26,9 @@ Submitted by Tal Delmonte and Tamar Levenstein.
 -  [Decisions made for integration](#decisions-made-for-integration)
 -  [ERD Reverse Engineering Algorithm](erd-reverse-engineering-algorithm)
 -  [Integration Process and Command Breakdown](integration-process-and-command-breakdown)
+-  [Creation of Database Views](#creation-of-database-views)
+-  [Execution of Queries on Views](#execution-of-queries-on-views)
+
 
 
 ## Phase 1: Design and Build the Database
@@ -660,6 +663,9 @@ The data integration process was executed directly on my database, DBSKY, which 
 - Structural Expansion and Table Alteration (in DBSKY): In the second phase, we added new columns to my tables in DBSKY that existed in the other team's system but were missing in ours. This allowed us to expand the entities and align them fully with the unified and integrated ERD.
 - Data Migration via the dblink Component: In the final phase, we initialized and utilized the dblink extension within DBSKY to extract data directly from the remote NEWDB, factoring in the shifted keys and applying the appropriate business logic required for each specific table.
 
+Before presenting the integration process for each individual table, it is important to clarify that the inclusion of the ON CONFLICT (primary_key) DO NOTHING clause at the end of the data migration queries serves one purpose only: to allow the script to be re-run without causing the system to crash.
+Since a numerical shift (Offset) was performed in advance on the primary keys of the second system, it was fully guaranteed that all data would be successfully inserted during the first execution and no records would be lost. The DO NOTHING command only takes effect if there is a need to run the script again—whether for internal testing or to demonstrate the live data migration process to the professor during the project defense. In such a scenario, the database will identify that the records already exist from the previous run, quietly skip them, and complete the execution successfully without triggering any duplicate key constraint errors.
+
 #### Agents Table
 In our original system (DBSKY), there was no entity dedicated to managing travel agents, whereas the second system managed agents comprehensively and linked them directly to bookings. As part of the decision to adopt the unified ERD, it was decided to build this entity from scratch in our integrated system as a new independent parent table.
 
@@ -685,3 +691,63 @@ Since the booking table in DBSKY was already populated with a large volume of re
 
 During the data migration phase, the dblink component was utilized to pull the shifted records from NEWDB and insert them into the expanded table in DBSKY. The fields were mapped precisely, and the shifted foreign keys were imported smoothly thanks to the prior structural changes. Finally, an ON CONFLICT (bookingid) DO NOTHING clause was integrated at the end of the query to guarantee stable and safe script execution without any duplicate key errors.
 
+#### Travel Package Table
+In our original system (DBSKY), the travel package entity managed general information about packages, such as the package name, trip type, duration, and their price. However, during the data architecture analysis of the second system (NEWDB), we found a different and more comprehensive business approach; their system linked each vacation package directly and consistently to the specific hotel where guests stay and to the pre-defined flight assigned to it.
+
+To adopt the approach of the second system as determined in the shared ERD, we executed schema alteration commands (DDL) within DBSKY. As part of these commands, we expanded our local table and added two new foreign key columns: the hotel identifier field (hotel_id) and the flight identifier field (flight_id). These columns were defined as nullable at this initial stage so as not to damage or block existing travel packages already in our system, which did not originally contain these links.
+
+Since the travel package table in DBSKY was already populated with data, there was a risk of primary key collisions against the imported packages. To resolve this bottleneck, the preliminary data preparation phase on the source server (NEWDB) included a structured numerical shift: we executed an UPDATE query there that shifted all package primary keys (package_id) by a numerical offset of $+500$. Concurrently, we also shifted the foreign keys of the flights associated with these packages by $+500$ to ensure they point to the correct, shifted flights after the merger in DBSKY.
+
+During the data migration phase, we utilized the dblink component to pull the shifted package records from NEWDB and insert the new data into the expanded table in DBSKY. Throughout the retrieval, a precise mapping and alignment was performed. Finally, an ON CONFLICT (packageid) DO NOTHING clause was integrated at the end of the query to guarantee stable and safe script execution and prevent duplication errors during repeated runs.
+
+#### Flight Table
+In our original database, the flight table managed one-way departure and arrival details, aircraft identifiers, and routes, but did not include all the fields present in the second system. During the analysis of the second system, we identified that their data structure maintains additional columns for each flight, including the flight ticket price, the return date, and the airline. To support this model and enable full compatibility between the systems, we expanded our local table using schema alteration commands and added three new nullable columns so as not to affect our existing records in the system.
+
+During the data preparation phase, to prevent primary key collisions against our existing flights, a structured numerical shift of +500 was performed on all flight identifiers within the source server. This shift ensured complete separation between the ranges and a smooth ingestion of all imported records.
+
+During the data migration phase, we utilized the database link component to retrieve the shifted flight data from the second system and insert the new data into our expanded table. The query precisely mapped and aligned the fields, and a duplicate error prevention mechanism was integrated at the end to guarantee script immunity against crashes during subsequent runs.
+
+#### Destination Table
+In our original database, the destination table managed basic information about the geographical locations to which the company offers flights and vacation packages. During the data architecture analysis of the second system, we found a complete match in the existing data structure, and therefore we were not required to perform any structural changes or add new columns to our local table using schema alteration commands.
+
+During the data preparation phase, to prevent primary key collisions against our existing destinations, a structured numerical shift of +500 was performed on all destination identifiers within the source server. This shift ensured complete separation between the ranges and a smooth ingestion of all imported records.
+
+During the data migration phase, we utilized the database link component to retrieve the shifted destination data from the second system and insert the new data into our table. The query precisely mapped and aligned the fields, and a duplicate error prevention mechanism was integrated at the end to guarantee script immunity against crashes during subsequent runs.
+
+#### payment Table
+In our original system (DBSKY), the payment entity managed basic financial records of transactions. However, during the data architecture analysis of the second system (NEWDB), we found a more comprehensive business approach; their system included tracking the exact status of each financial movement in the system.
+
+To adopt the approach of the second system as determined in the shared ERD, we executed schema alteration commands (DDL) within DBSKY. As part of these commands, we expanded our local table and added a new payment status column (payment_status). This column was defined as nullable at this initial stage so as not to damage or block existing payment records already in our system, which did not originally contain this data.
+
+Since the payment table in DBSKY was already populated with data, there was a risk of primary key collisions against the imported payments. To resolve this bottleneck, the preliminary data preparation phase on the source server (NEWDB) included a structured numerical shift: we executed an UPDATE query there that shifted all payment primary keys (payment_id) by a numerical offset of +20,000. Concurrently, we also shifted the foreign keys of the bookings associated with these payments by +20,000 to ensure they point to the correct, shifted payment records after the merger in DBSKY.
+
+During the data migration phase, we utilized the dblink component to pull the shifted payment records from NEWDB and insert the new data into the expanded table in DBSKY. Throughout the retrieval, a precise mapping and alignment was performed. Finally, an ON CONFLICT (paymentid) DO NOTHING clause was integrated at the end of the query to guarantee stable and safe script execution and prevent duplication errors during repeated runs.
+
+#### Hotels Table
+In our original database, the hotels entity did not exist initially, as our system focused on the independent management of flights and vacation packages without direct linking to accommodations. During the data architecture analysis of the second system, we identified an essential need to establish a complete infrastructure for the hotel sector to support the shared business model determined in the unified ERD, which dictates that each vacation package links directly to the specific hotel where guests stay.
+
+To implement this new core entity, we executed schema creation commands within our database. As part of these commands, we created a completely new table that includes a dedicated primary key, columns for the hotel name, rating, and price per night, as well as a foreign key that links it directly and stably to our existing destination table, ensuring data integrity and the required logical relationship between the hotel and its geographical location.
+
+During the data preparation phase, since this was a completely new table in our system, there was no risk of primary key collisions against existing records, but we needed to handle the foreign keys. Since the destination table of the second system underwent a prior numerical shift of +30 on the source server to prevent destination collisions, the destination identifiers within the imported hotels table were updated accordingly by +30, thereby ensuring that each hotel continues to point to its correct and appropriate destination after the merger is complete.
+
+During the data migration phase, we utilized the database link component to pull the hotel records from the second system and insert the information into the new table we established. Throughout the retrieval, a precise mapping and alignment of the fields was performed, and a duplicate error prevention mechanism was integrated at the end of the query to guarantee stable and safe script execution and prevent issues during repeated runs of the integration file.
+
+#### Pilot Table
+During the merger and restructuring process, the pilot table remained exactly in its original state, and no structural changes or data migrations were required. The reason for this is that this entity, which manages the personal and employment details of the pilots employed by the company, existed solely in our original database and had no equivalent representation, trace, or parallel entity within the data architecture of the second system. Consequently, there was no need to add new columns, no updates or primary key shifts were executed on the source server, and the table was preserved in its entirety without any intervention.
+
+#### Aircraft Table
+The aircraft table, which manages the company's fleet of vehicles, remained exactly in its original state with no structural modifications or data streaming performed. Since the database of the second system did not hold a parallel entity for aircraft fleet management, but rather relied on existing assets or utilized a separate model that required no integration, extending its fields or adding new columns was unnecessary. Furthermore, because no new records were streamed into it from the second system, there was no risk of primary key collisions, allowing the table to maintain its original integrity.
+
+#### Partof Table
+In our original database, this relation table manages the connections between the various travel packages and the geographical destinations included within them. During the analysis of the second system, no parallel entities were found that would require the addition of fields, and therefore no structural changes were performed on this table.
+
+During the data preparation and data migration phases, the table did not receive new records from the external system since the management information regarding package destinations relies entirely on our existing architecture. The keys of the original entities appearing in this table were kept at their original values, and the existing logical relationships between local packages and destinations remained stable and unchanged throughout the entire merger process.
+
+#### operates Table
+The operational authorization table serves as a relation table linking pilots to the specific flights they are certified to execute. During the system architecture analysis, we identified that the second system does not manage logistical data concerning pilots or flight authorizations, and therefore the original structure of the table was preserved in its entirety without requiring any schema alteration commands.
+
+During the practical integration phase, no new data was streamed into this table since it represents internal operational connections exclusive to our company. The foreign key records pointing to existing flight and pilot identifiers maintained their original integrity, without any need to apply shift mechanisms or external migration queries.
+
+### Creation of Database Views
+
+### Execution of Queries on Views

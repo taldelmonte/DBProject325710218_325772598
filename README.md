@@ -24,8 +24,8 @@ Submitted by Tal Delmonte and Tamar Levenstein.
 [Phase 3: Integration and Views](#phase-3-Integration-and-Views)
 -  [ERD & DSD](#erd--dsd)
 -  [Decisions made for integration](#decisions-made-for-integration)
--  [ERD Reverse Engineering Algorithm](erd-reverse-engineering-algorithm)
--  [Integration Process and Command Breakdown](integration-process-and-command-breakdown)
+-  [ERD Reverse Engineering Algorithm](#erd-reverse-engineering-algorithm)
+-  [Integration Process and Command Breakdown](#integration-process-and-command-breakdown)
 -  [Creation of Database Views](#creation-of-database-views)
 -  [Execution of Queries on Views](#execution-of-queries-on-views)
 

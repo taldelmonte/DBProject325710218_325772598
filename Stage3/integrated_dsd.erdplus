@@ -1,0 +1,1248 @@
+{
+  "diagramType": 2,
+  "data": {
+    "nodes": [
+      {
+        "id": "dc7def0e-b2df-41b9-a74d-e0061f55c485",
+        "type": "Table",
+        "position": {
+          "x": 1647.29694460259,
+          "y": 879.8798390887252
+        },
+        "data": {
+          "label": "CUSTOMER",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "3071521b-0503-4696-a194-a3b996e1bbd1",
+              "name": "CustomerID",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "84cb52eb-3135-45f6-8be1-a784d208a364",
+              "name": "FirstName",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "a2ee072f-bd87-4b96-8ab1-924aee9bca53",
+              "name": "LastName",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "64b1a96b-865c-4ea2-adfc-60ef4b7ee4ad",
+              "name": "Phone",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "82fbbea4-4ced-457c-b779-643c3a81ed5e",
+              "name": "Email",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "2c7bddaa-f400-4803-9ca3-05d470eb63bc",
+              "name": "Country",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "d3ccbd25-c588-41a8-bc18-8e99b217ead3",
+              "name": "PassportNumber",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "fecf3606-2b04-40d9-9035-e17ae80ea25b",
+              "name": "BirthDate",
+              "type": "INT",
+              "isPrimaryKey": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "e826fa90-481e-435b-8ba3-c6fa29f2876c",
+        "type": "Table",
+        "position": {
+          "x": 554.4088733702375,
+          "y": 787.8445098390575
+        },
+        "data": {
+          "label": "BOOKING",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "178744f0-4274-4804-b4d7-53f2021204d8",
+              "name": "BookingID",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "aa6a039b-18a9-475f-91be-e9e0b9501571",
+              "name": "BookingDate",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "5e28c7a3-c297-4a66-93fa-08aebfb605c0",
+              "name": "Status",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "39e3d3bb-c4a1-40c5-8328-a5fda45cf5bc",
+              "name": "TravelersCount",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "5b0b451a-9272-4ea3-ad5c-d1d52936cd85",
+              "name": "AgentID",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "268bd023-d584-4085-aedd-0659f7c4242c",
+              "name": "fk_FLIGHT",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "ae543137-1de3-4f4a-a71c-b54598db56d7",
+                "sourceTableId": "8d74eccc-f8b7-4a8e-9ef6-842ea0d7adf6",
+                "columns": [
+                  {
+                    "id": "fk_bf4effe7-df19-470c-8858-d047bc4428eb",
+                    "name": "FlightID",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isOptional": false
+            },
+            {
+              "id": "fd1b44f2-cfa3-48cc-96d0-4285a322dcc1",
+              "name": "fk_CUSTOMER",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "a58fc095-e73e-4370-a4d7-d4605ef88e24",
+                "sourceTableId": "dc7def0e-b2df-41b9-a74d-e0061f55c485",
+                "columns": [
+                  {
+                    "id": "fk_3071521b-0503-4696-a194-a3b996e1bbd1",
+                    "name": "CustomerID",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isOptional": false
+            },
+            {
+              "id": "896e0710-322f-41e2-8345-8091ba4cee81",
+              "name": "fk_TRAVELPACKAGE",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "b39ff803-2d88-4cd1-bff2-75ec8c04e1f3",
+                "sourceTableId": "ed417012-d61f-4eb9-921b-fd12b3f2c45a",
+                "columns": [
+                  {
+                    "id": "fk_ab98f419-d51e-4b1b-81c9-c6e06905880d",
+                    "name": "PackageID",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isOptional": false
+            },
+            {
+              "id": "3eb1da92-ea68-4cc2-8f86-19555d7bec6f",
+              "name": "fk_PAYMENT",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "93d219fa-e12c-4e4f-8ccc-97cfc698d08e",
+                "sourceTableId": "a3a8f5f2-dc9f-4949-b99f-edd767e8c276",
+                "columns": [
+                  {
+                    "id": "fk_d46bda87-f013-45ee-a472-0bd31cd9e894",
+                    "name": "PaymentID",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isOptional": false
+            },
+            {
+              "id": "2afb7326-98ea-4b3e-a210-b49a790c3d74",
+              "name": "fk_AGENT",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "7ddcfd34-3bf8-45e7-8e73-779cacc7db6a",
+                "sourceTableId": "6b53aceb-4a14-4e09-9cd3-3a7c7fece895",
+                "columns": [
+                  {
+                    "id": "fk_cb4d8e9d-a790-4758-bcab-f56efc66be31",
+                    "name": "AgentID",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 303
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "765aa394-bfdc-4e3a-9647-744df6617508",
+        "type": "Table",
+        "position": {
+          "x": 1194.2940414813993,
+          "y": -127.25131112458999
+        },
+        "data": {
+          "label": "DESTINATION",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "b8966d13-a8ea-49d9-b01e-41111ff9f641",
+              "name": "Description",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "66700414-927c-433e-ad90-2d07bdcac79d",
+              "name": "City",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "6511cc07-1c4a-47df-8d77-cae3bd445b3e",
+              "name": "Country",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "09d7e708-ac15-46fa-8c15-350a1a9aecae",
+              "name": "DestinationID",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "ed417012-d61f-4eb9-921b-fd12b3f2c45a",
+        "type": "Table",
+        "position": {
+          "x": 1247.6135960873007,
+          "y": 717.3259145420013
+        },
+        "data": {
+          "label": "TRAVELPACKAGE",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "ba694f0c-8d9a-40d1-b1ac-96fabcc401a8",
+              "name": "EndDate",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "5eccdab7-5cc3-4dae-8f14-901b2ec79762",
+              "name": "StartDate",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "9c5e896b-085d-4ecc-9e21-34da11f368a2",
+              "name": "PackageName",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "ab98f419-d51e-4b1b-81c9-c6e06905880d",
+              "name": "PackageID",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "d9f21e77-d3c3-4102-bf5b-ae090dcefca6",
+              "name": "Price",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "78eacabf-2277-47ee-b34b-4ad32ccc727e",
+              "name": "fk_HOTEL",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "ae04a18d-6b7f-47be-82b6-9a9de8eaa18b",
+                "sourceTableId": "c184c0e9-0d43-45de-9c8e-65134c434acb",
+                "columns": [
+                  {
+                    "id": "fk_5ba2590a-f4d8-4349-b20d-0d8d2022db38",
+                    "name": "HotelID",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isOptional": false
+            },
+            {
+              "id": "90dee229-c094-4c05-b148-0d3e15b1b5f7",
+              "name": "fk_FLIGHT",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "d12ed695-63da-4096-9632-f5f161fb3759",
+                "sourceTableId": "8d74eccc-f8b7-4a8e-9ef6-842ea0d7adf6",
+                "columns": [
+                  {
+                    "id": "fk_bf4effe7-df19-470c-8858-d047bc4428eb",
+                    "name": "FlightID",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 228
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "a3a8f5f2-dc9f-4949-b99f-edd767e8c276",
+        "type": "Table",
+        "position": {
+          "x": -255.89774585769354,
+          "y": 726.7864501373979
+        },
+        "data": {
+          "label": "PAYMENT",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "d46bda87-f013-45ee-a472-0bd31cd9e894",
+              "name": "PaymentID",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "254272da-e124-495f-915a-27e2b56c6dc3",
+              "name": "Payment method",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "5673585a-f50a-4b93-b60b-c1216a63df12",
+              "name": "Amount",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "e66838cb-332f-4bd5-8685-9d53ff1cc81a",
+              "name": "PaymentDate",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "f788f262-d441-44d5-9fc6-da8c7d2fef38",
+              "name": "PaymentStatus",
+              "type": "INT",
+              "isPrimaryKey": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "8d74eccc-f8b7-4a8e-9ef6-842ea0d7adf6",
+        "type": "Table",
+        "position": {
+          "x": 112.47555861536674,
+          "y": -14.091745490817624
+        },
+        "data": {
+          "label": "FLIGHT",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "bf4effe7-df19-470c-8858-d047bc4428eb",
+              "name": "FlightID",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "9ad3dcfd-190d-4dee-8f58-6e2ac1b352a8",
+              "name": "DepartureDate",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "dd82ad82-d53b-45da-9a11-8a628837758b",
+              "name": "DepartureTime",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "e1648eb8-ba16-4e8d-a2e4-7182266f71cc",
+              "name": "ArrivalDate",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "e5cc3e45-6fb3-4040-a1a4-c180bfb45488",
+              "name": "ArrivalTime",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "b089a569-856e-4542-bd02-3ce27661e9df",
+              "name": "Airline",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "4650b092-30ef-4540-ae61-e22f36ea8de9",
+              "name": "ReturnDate",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "dbe3a721-fcad-4b64-87f0-fd2f14b5e26c",
+              "name": "Price",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "964cee29-d770-4b6d-bbc5-f4ec9ee3dc90",
+              "name": "fk_AIRCRAFT",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "a309d589-a82d-4c42-a351-0841e4cde748",
+                "sourceTableId": "750a2c3c-a5ea-479f-a9a6-459ef93a7bae",
+                "columns": [
+                  {
+                    "id": "fk_ab49589f-dc33-4cc3-bfea-590d8f24b36f",
+                    "name": "AircraftID",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isOptional": false
+            },
+            {
+              "id": "e97bf67a-79cd-420c-bc77-6099866b6292",
+              "name": "fk_DESTINATION",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "6930f962-9bda-485f-982d-7acb1a469fe1",
+                "sourceTableId": "765aa394-bfdc-4e3a-9647-744df6617508",
+                "columns": [
+                  {
+                    "id": "fk_09d7e708-ac15-46fa-8c15-350a1a9aecae",
+                    "name": "DestinationID",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isOptional": false
+            },
+            {
+              "id": "78c94946-0e1f-4568-a468-01401c304845",
+              "name": "fk_DESTINATION",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "82f68c78-2a70-4c25-a9aa-52a649a985cb",
+                "sourceTableId": "765aa394-bfdc-4e3a-9647-744df6617508",
+                "columns": [
+                  {
+                    "id": "fk_09d7e708-ac15-46fa-8c15-350a1a9aecae",
+                    "name": "DestinationID",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 328
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "750a2c3c-a5ea-479f-a9a6-459ef93a7bae",
+        "type": "Table",
+        "position": {
+          "x": 22.945516019758415,
+          "y": 493.0474890296267
+        },
+        "data": {
+          "label": "AIRCRAFT",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "ab49589f-dc33-4cc3-bfea-590d8f24b36f",
+              "name": "AircraftID",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "87ce4f6d-158d-4d02-b6de-146d220b00bb",
+              "name": "SeatCount",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "0dbf30f9-95e9-4c46-a5cd-1b6fba92557e",
+              "name": "AircraftType",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "ad322389-e5df-4080-bb30-5e480c8dbef0",
+              "name": "ManufactureYear",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "7a604af3-fc58-429f-98dc-19aee1f8dd2a",
+              "name": "Model",
+              "type": "INT",
+              "isPrimaryKey": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "cd15dd5c-4cd4-4a43-8d74-2cff86fc6e67",
+        "type": "Table",
+        "position": {
+          "x": -368.7728808826752,
+          "y": 190.7630411400266
+        },
+        "data": {
+          "label": "PILOT",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "49af3fce-65ed-4552-92a4-0d97551f9a77",
+              "name": "PilotID",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "b0a7aa42-734c-482e-9bee-fe8e2fc15ff3",
+              "name": "FullName",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "4e35fd22-8cf7-46c9-a38d-31f572d08467",
+              "name": "Phone",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "8f07015a-3bec-4c50-9d78-f954067f8dd2",
+              "name": "LicenseNumber",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "fa729a3e-4809-4ee1-9e54-c59df1ee451e",
+              "name": "ExperienceYears",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "0e04f3e8-c657-4758-9e63-a55d4fe8d504",
+              "name": "Status",
+              "type": "INT",
+              "isPrimaryKey": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "6b53aceb-4a14-4e09-9cd3-3a7c7fece895",
+        "type": "Table",
+        "position": {
+          "x": 747.5938985813167,
+          "y": 216.83431828864877
+        },
+        "data": {
+          "label": "AGENT",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "cb4d8e9d-a790-4758-bcab-f56efc66be31",
+              "name": "AgentID",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "ec6686e3-4fce-45bf-8312-44ca7c1496e1",
+              "name": "FirstName",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "50e6b0c2-817b-4732-a891-d7b3c14e3129",
+              "name": "LastName",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "cb2fcaa8-28d1-49fd-bde9-03b57abe04f7",
+              "name": "Email",
+              "type": "INT",
+              "isPrimaryKey": false,
+              "isUnique": true
+            },
+            {
+              "id": "33bd4ef7-a3f0-4c43-9ce4-eef7d7bb3d2c",
+              "name": "Phone",
+              "type": "INT",
+              "isPrimaryKey": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 50
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "c184c0e9-0d43-45de-9c8e-65134c434acb",
+        "type": "Table",
+        "position": {
+          "x": 1582.0930204660558,
+          "y": 244.11281628685398
+        },
+        "data": {
+          "label": "HOTEL",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "5ba2590a-f4d8-4349-b20d-0d8d2022db38",
+              "name": "HotelID",
+              "type": "INT",
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "0e609807-c370-4668-9609-bde1d1f65baf",
+              "name": "HotelName",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "c23b99ea-6987-41c9-a57d-da7da3a809ec",
+              "name": "Rating",
+              "type": "INT",
+              "isPrimaryKey": false,
+              "isOptional": true
+            },
+            {
+              "id": "8cf8876b-9703-4992-a207-a74f7e2c927b",
+              "name": "PricePerNight",
+              "type": "INT",
+              "isPrimaryKey": false
+            },
+            {
+              "id": "650e60d2-d32d-4a5f-bcb3-c21a43874f74",
+              "name": "fk_DESTINATION",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "99ac3da1-6460-4744-b857-755a8a2632bc",
+                "sourceTableId": "765aa394-bfdc-4e3a-9647-744df6617508",
+                "columns": [
+                  {
+                    "id": "fk_09d7e708-ac15-46fa-8c15-350a1a9aecae",
+                    "name": "DestinationID",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 100,
+          "height": 178
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "c612ef08-c17e-493e-92be-a2c19ffa348b",
+        "type": "Table",
+        "position": {
+          "x": 1220.95381878435,
+          "y": 295.0373017087057
+        },
+        "data": {
+          "label": "PARTOF",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "3045dc85-44f3-403c-ac79-24042e81b10a",
+              "name": "fk_DESTINATION",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "90e9d04e-fc39-4b28-adbf-82c0b5bdd47f",
+                "sourceTableId": "765aa394-bfdc-4e3a-9647-744df6617508",
+                "columns": [
+                  {
+                    "id": "fk_09d7e708-ac15-46fa-8c15-350a1a9aecae",
+                    "name": "DestinationID",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "0865db80-20c2-4746-b0f5-d45d178a2193",
+              "name": "fk_TRAVELPACKAGE",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "bdbcbcb5-3361-47c3-ae19-bd8fb6f04ef8",
+                "sourceTableId": "ed417012-d61f-4eb9-921b-fd12b3f2c45a",
+                "columns": [
+                  {
+                    "id": "fk_ab98f419-d51e-4b1b-81c9-c6e06905880d",
+                    "name": "PackageID",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 194,
+          "height": 103
+        },
+        "selected": false,
+        "dragging": false
+      },
+      {
+        "id": "83907e75-cc23-473b-9bb3-3c97aefe50e2",
+        "type": "Table",
+        "position": {
+          "x": -128.14866113365423,
+          "y": 88.33564782460448
+        },
+        "data": {
+          "label": "OPERATES",
+          "isConnectable": false,
+          "columns": [
+            {
+              "id": "08a20fce-2ee8-4db1-afd3-e390b02aba9f",
+              "name": "fk_PILOT",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "748d6c6f-0f76-43da-b123-bd91f479b0cd",
+                "sourceTableId": "cd15dd5c-4cd4-4a43-8d74-2cff86fc6e67",
+                "columns": [
+                  {
+                    "id": "fk_49af3fce-65ed-4552-92a4-0d97551f9a77",
+                    "name": "PilotID",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            },
+            {
+              "id": "d9057470-6c46-445f-b90b-bea4eaac64d7",
+              "name": "fk_FLIGHT",
+              "type": "None",
+              "isForeignKey": true,
+              "foreignKeyProps": {
+                "foreignKeyGroupId": "563c4652-593d-4cfa-95b8-86cc9e044698",
+                "sourceTableId": "8d74eccc-f8b7-4a8e-9ef6-842ea0d7adf6",
+                "columns": [
+                  {
+                    "id": "fk_bf4effe7-df19-470c-8858-d047bc4428eb",
+                    "name": "FlightID",
+                    "type": "INT"
+                  }
+                ]
+              },
+              "isPrimaryKey": true,
+              "isOptional": false
+            }
+          ],
+          "numberOfGroups": 0,
+          "isSelected": false
+        },
+        "measured": {
+          "width": 194,
+          "height": 103
+        },
+        "selected": false,
+        "dragging": false
+      }
+    ],
+    "edges": [
+      {
+        "id": "8d74eccc-f8b7-4a8e-9ef6-842ea0d7adf6->e826fa90-481e-435b-8ba3-c6fa29f2876c_ae543137-1de3-4f4a-a71c-b54598db56d7",
+        "type": "Relational",
+        "source": "8d74eccc-f8b7-4a8e-9ef6-842ea0d7adf6",
+        "targetHandle": "foreign-key-handle-ae543137-1de3-4f4a-a71c-b54598db56d7",
+        "target": "e826fa90-481e-435b-8ba3-c6fa29f2876c",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "ae543137-1de3-4f4a-a71c-b54598db56d7",
+            "sourceTableId": "8d74eccc-f8b7-4a8e-9ef6-842ea0d7adf6",
+            "columns": [
+              {
+                "id": "fk_bf4effe7-df19-470c-8858-d047bc4428eb",
+                "name": "FlightID",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "dc7def0e-b2df-41b9-a74d-e0061f55c485->e826fa90-481e-435b-8ba3-c6fa29f2876c_a58fc095-e73e-4370-a4d7-d4605ef88e24",
+        "type": "Relational",
+        "source": "dc7def0e-b2df-41b9-a74d-e0061f55c485",
+        "targetHandle": "foreign-key-handle-a58fc095-e73e-4370-a4d7-d4605ef88e24",
+        "target": "e826fa90-481e-435b-8ba3-c6fa29f2876c",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "a58fc095-e73e-4370-a4d7-d4605ef88e24",
+            "sourceTableId": "dc7def0e-b2df-41b9-a74d-e0061f55c485",
+            "columns": [
+              {
+                "id": "fk_3071521b-0503-4696-a194-a3b996e1bbd1",
+                "name": "CustomerID",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "ed417012-d61f-4eb9-921b-fd12b3f2c45a->e826fa90-481e-435b-8ba3-c6fa29f2876c_b39ff803-2d88-4cd1-bff2-75ec8c04e1f3",
+        "type": "Relational",
+        "source": "ed417012-d61f-4eb9-921b-fd12b3f2c45a",
+        "targetHandle": "foreign-key-handle-b39ff803-2d88-4cd1-bff2-75ec8c04e1f3",
+        "target": "e826fa90-481e-435b-8ba3-c6fa29f2876c",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "b39ff803-2d88-4cd1-bff2-75ec8c04e1f3",
+            "sourceTableId": "ed417012-d61f-4eb9-921b-fd12b3f2c45a",
+            "columns": [
+              {
+                "id": "fk_ab98f419-d51e-4b1b-81c9-c6e06905880d",
+                "name": "PackageID",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "a3a8f5f2-dc9f-4949-b99f-edd767e8c276->e826fa90-481e-435b-8ba3-c6fa29f2876c_93d219fa-e12c-4e4f-8ccc-97cfc698d08e",
+        "type": "Relational",
+        "source": "a3a8f5f2-dc9f-4949-b99f-edd767e8c276",
+        "targetHandle": "foreign-key-handle-93d219fa-e12c-4e4f-8ccc-97cfc698d08e",
+        "target": "e826fa90-481e-435b-8ba3-c6fa29f2876c",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "93d219fa-e12c-4e4f-8ccc-97cfc698d08e",
+            "sourceTableId": "a3a8f5f2-dc9f-4949-b99f-edd767e8c276",
+            "columns": [
+              {
+                "id": "fk_d46bda87-f013-45ee-a472-0bd31cd9e894",
+                "name": "PaymentID",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "6b53aceb-4a14-4e09-9cd3-3a7c7fece895->e826fa90-481e-435b-8ba3-c6fa29f2876c_7ddcfd34-3bf8-45e7-8e73-779cacc7db6a",
+        "type": "Relational",
+        "source": "6b53aceb-4a14-4e09-9cd3-3a7c7fece895",
+        "targetHandle": "foreign-key-handle-7ddcfd34-3bf8-45e7-8e73-779cacc7db6a",
+        "target": "e826fa90-481e-435b-8ba3-c6fa29f2876c",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "7ddcfd34-3bf8-45e7-8e73-779cacc7db6a",
+            "sourceTableId": "6b53aceb-4a14-4e09-9cd3-3a7c7fece895",
+            "columns": [
+              {
+                "id": "fk_cb4d8e9d-a790-4758-bcab-f56efc66be31",
+                "name": "AgentID",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "c184c0e9-0d43-45de-9c8e-65134c434acb->ed417012-d61f-4eb9-921b-fd12b3f2c45a_ae04a18d-6b7f-47be-82b6-9a9de8eaa18b",
+        "type": "Relational",
+        "source": "c184c0e9-0d43-45de-9c8e-65134c434acb",
+        "targetHandle": "foreign-key-handle-ae04a18d-6b7f-47be-82b6-9a9de8eaa18b",
+        "target": "ed417012-d61f-4eb9-921b-fd12b3f2c45a",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "ae04a18d-6b7f-47be-82b6-9a9de8eaa18b",
+            "sourceTableId": "c184c0e9-0d43-45de-9c8e-65134c434acb",
+            "columns": [
+              {
+                "id": "fk_5ba2590a-f4d8-4349-b20d-0d8d2022db38",
+                "name": "HotelID",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "8d74eccc-f8b7-4a8e-9ef6-842ea0d7adf6->ed417012-d61f-4eb9-921b-fd12b3f2c45a_d12ed695-63da-4096-9632-f5f161fb3759",
+        "type": "Relational",
+        "source": "8d74eccc-f8b7-4a8e-9ef6-842ea0d7adf6",
+        "targetHandle": "foreign-key-handle-d12ed695-63da-4096-9632-f5f161fb3759",
+        "target": "ed417012-d61f-4eb9-921b-fd12b3f2c45a",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "d12ed695-63da-4096-9632-f5f161fb3759",
+            "sourceTableId": "8d74eccc-f8b7-4a8e-9ef6-842ea0d7adf6",
+            "columns": [
+              {
+                "id": "fk_bf4effe7-df19-470c-8858-d047bc4428eb",
+                "name": "FlightID",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "750a2c3c-a5ea-479f-a9a6-459ef93a7bae->8d74eccc-f8b7-4a8e-9ef6-842ea0d7adf6_a309d589-a82d-4c42-a351-0841e4cde748",
+        "type": "Relational",
+        "source": "750a2c3c-a5ea-479f-a9a6-459ef93a7bae",
+        "targetHandle": "foreign-key-handle-a309d589-a82d-4c42-a351-0841e4cde748",
+        "target": "8d74eccc-f8b7-4a8e-9ef6-842ea0d7adf6",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "a309d589-a82d-4c42-a351-0841e4cde748",
+            "sourceTableId": "750a2c3c-a5ea-479f-a9a6-459ef93a7bae",
+            "columns": [
+              {
+                "id": "fk_ab49589f-dc33-4cc3-bfea-590d8f24b36f",
+                "name": "AircraftID",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "765aa394-bfdc-4e3a-9647-744df6617508->8d74eccc-f8b7-4a8e-9ef6-842ea0d7adf6_6930f962-9bda-485f-982d-7acb1a469fe1",
+        "type": "Relational",
+        "source": "765aa394-bfdc-4e3a-9647-744df6617508",
+        "targetHandle": "foreign-key-handle-6930f962-9bda-485f-982d-7acb1a469fe1",
+        "target": "8d74eccc-f8b7-4a8e-9ef6-842ea0d7adf6",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "6930f962-9bda-485f-982d-7acb1a469fe1",
+            "sourceTableId": "765aa394-bfdc-4e3a-9647-744df6617508",
+            "columns": [
+              {
+                "id": "fk_09d7e708-ac15-46fa-8c15-350a1a9aecae",
+                "name": "DestinationID",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "765aa394-bfdc-4e3a-9647-744df6617508->8d74eccc-f8b7-4a8e-9ef6-842ea0d7adf6_82f68c78-2a70-4c25-a9aa-52a649a985cb",
+        "type": "Relational",
+        "source": "765aa394-bfdc-4e3a-9647-744df6617508",
+        "targetHandle": "foreign-key-handle-82f68c78-2a70-4c25-a9aa-52a649a985cb",
+        "target": "8d74eccc-f8b7-4a8e-9ef6-842ea0d7adf6",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "82f68c78-2a70-4c25-a9aa-52a649a985cb",
+            "sourceTableId": "765aa394-bfdc-4e3a-9647-744df6617508",
+            "columns": [
+              {
+                "id": "fk_09d7e708-ac15-46fa-8c15-350a1a9aecae",
+                "name": "DestinationID",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "765aa394-bfdc-4e3a-9647-744df6617508->c184c0e9-0d43-45de-9c8e-65134c434acb_99ac3da1-6460-4744-b857-755a8a2632bc",
+        "type": "Relational",
+        "source": "765aa394-bfdc-4e3a-9647-744df6617508",
+        "targetHandle": "foreign-key-handle-99ac3da1-6460-4744-b857-755a8a2632bc",
+        "target": "c184c0e9-0d43-45de-9c8e-65134c434acb",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "99ac3da1-6460-4744-b857-755a8a2632bc",
+            "sourceTableId": "765aa394-bfdc-4e3a-9647-744df6617508",
+            "columns": [
+              {
+                "id": "fk_09d7e708-ac15-46fa-8c15-350a1a9aecae",
+                "name": "DestinationID",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "765aa394-bfdc-4e3a-9647-744df6617508->c612ef08-c17e-493e-92be-a2c19ffa348b_90e9d04e-fc39-4b28-adbf-82c0b5bdd47f",
+        "type": "Relational",
+        "source": "765aa394-bfdc-4e3a-9647-744df6617508",
+        "targetHandle": "foreign-key-handle-90e9d04e-fc39-4b28-adbf-82c0b5bdd47f",
+        "target": "c612ef08-c17e-493e-92be-a2c19ffa348b",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "90e9d04e-fc39-4b28-adbf-82c0b5bdd47f",
+            "sourceTableId": "765aa394-bfdc-4e3a-9647-744df6617508",
+            "columns": [
+              {
+                "id": "fk_09d7e708-ac15-46fa-8c15-350a1a9aecae",
+                "name": "DestinationID",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "ed417012-d61f-4eb9-921b-fd12b3f2c45a->c612ef08-c17e-493e-92be-a2c19ffa348b_bdbcbcb5-3361-47c3-ae19-bd8fb6f04ef8",
+        "type": "Relational",
+        "source": "ed417012-d61f-4eb9-921b-fd12b3f2c45a",
+        "targetHandle": "foreign-key-handle-bdbcbcb5-3361-47c3-ae19-bd8fb6f04ef8",
+        "target": "c612ef08-c17e-493e-92be-a2c19ffa348b",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "bdbcbcb5-3361-47c3-ae19-bd8fb6f04ef8",
+            "sourceTableId": "ed417012-d61f-4eb9-921b-fd12b3f2c45a",
+            "columns": [
+              {
+                "id": "fk_ab98f419-d51e-4b1b-81c9-c6e06905880d",
+                "name": "PackageID",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "cd15dd5c-4cd4-4a43-8d74-2cff86fc6e67->83907e75-cc23-473b-9bb3-3c97aefe50e2_748d6c6f-0f76-43da-b123-bd91f479b0cd",
+        "type": "Relational",
+        "source": "cd15dd5c-4cd4-4a43-8d74-2cff86fc6e67",
+        "targetHandle": "foreign-key-handle-748d6c6f-0f76-43da-b123-bd91f479b0cd",
+        "target": "83907e75-cc23-473b-9bb3-3c97aefe50e2",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "748d6c6f-0f76-43da-b123-bd91f479b0cd",
+            "sourceTableId": "cd15dd5c-4cd4-4a43-8d74-2cff86fc6e67",
+            "columns": [
+              {
+                "id": "fk_49af3fce-65ed-4552-92a4-0d97551f9a77",
+                "name": "PilotID",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "8d74eccc-f8b7-4a8e-9ef6-842ea0d7adf6->83907e75-cc23-473b-9bb3-3c97aefe50e2_563c4652-593d-4cfa-95b8-86cc9e044698",
+        "type": "Relational",
+        "source": "8d74eccc-f8b7-4a8e-9ef6-842ea0d7adf6",
+        "targetHandle": "foreign-key-handle-563c4652-593d-4cfa-95b8-86cc9e044698",
+        "target": "83907e75-cc23-473b-9bb3-3c97aefe50e2",
+        "markerStart": {
+          "type": "arrow"
+        },
+        "data": {
+          "foreignKeyProps": {
+            "foreignKeyGroupId": "563c4652-593d-4cfa-95b8-86cc9e044698",
+            "sourceTableId": "8d74eccc-f8b7-4a8e-9ef6-842ea0d7adf6",
+            "columns": [
+              {
+                "id": "fk_bf4effe7-df19-470c-8858-d047bc4428eb",
+                "name": "FlightID",
+                "type": "INT"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "viewport": {
+      "x": 117.19313571186012,
+      "y": -135.62608113842293,
+      "zoom": 1.0389117725259396
+    }
+  },
+  "name": "merged_erd_diagram (1)-Relational Schema",
+  "folder": {
+    "name": "Diagrams",
+    "folderType": 1,
+    "depth": 0,
+    "id": 320943
+  },
+  "id": 470711,
+  "updatedAtTimestamp": 1780056161
+}

@@ -265,4 +265,19 @@ ON CONFLICT (bookingid) DO NOTHING;
 -- 3. הפעלה מחדש של הטריגרים לשמירה על חוקי המערכת מכאן ואילך
 ALTER TABLE public.booking ENABLE TRIGGER ALL;
 
+--הזרמת נתונים לטבלת partof
+BEGIN;
 
+INSERT INTO public.partof (destinationid, packageid)
+SELECT DISTINCT
+    f.finaldestinationid,
+    tp.packageid
+FROM public.travelpackage tp
+JOIN public.flight f 
+ON tp.flight_id = f.flightid
+WHERE tp.packageid > 500
+  AND f.finaldestinationid IS NOT NULL
+ON CONFLICT (destinationid, packageid) DO NOTHING
+RETURNING *;
+
+COMMIT;

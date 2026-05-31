@@ -649,9 +649,21 @@ You can see that after adding the index, the database switched from using a seri
 
 ## Phase 3: Integration and Views
 ### ERD & DSD
+#### ERD we received-
+<img width="2255" height="1085" alt="image" src="https://github.com/user-attachments/assets/be8e88c6-dbf2-427b-88c3-3a843e224a8d" />
 
+#### DSD we received-
+<img width="1918" height="1154" alt="image" src="https://github.com/user-attachments/assets/1577cbd4-72c8-4e66-8ec3-a122b66a483e" />
+
+#### Integrated ERD-
+<img width="2382" height="1121" alt="image" src="https://github.com/user-attachments/assets/5674b93c-2446-4e03-a473-e6f14a583604" />
+
+#### Integrated DSD-
+<img width="2329" height="1208" alt="image" src="https://github.com/user-attachments/assets/14495008-2875-4ef8-9d40-d77aedb6d2a8" />
 
 ### Decisions made for integration
+The decisions we made were always to expand the database, meaning to add columns and not to remove them. 
+Also, in the flight table, we removed the field called ORIGIN since we had such a relationship.
 
 ### ERD Reverse Engineering Algorithm
 Database Reverse Engineering is the process of analyzing an existing physical database or logical schema (DSD) to reconstruct its high-level conceptual model (ERD). In this project, we systematically analyzed the integrated system's tables, columns, and constraints to rebuild the unified Entity-Relationship Diagram.

@@ -769,9 +769,9 @@ This view consolidates data from three core legacy tables to present a centraliz
 <img width="1287" height="1037" alt="Screenshot 2026-05-28 180518" src="https://github.com/user-attachments/assets/0ecdf5f2-0bbf-4bca-9c5a-b529492129c4" />
 
 #### Creating the view in the database we received-
-This view consolidates data from three core financial tables of the acquired sector to provide a centralized overview of billing statuses and customer cash flow. At the single-record level, the view displays critical transactional details for every captured payment, including financial transaction data (payment ID, exact amount, timestamp, and collection statuses like Paid, Pending, or Failed), the linked booking ID, and the full identity of the purchasing customer (ID, first name, and last name). By establishing this direct link, the collection and accounting departments can perform targeted audits on the sector's revenue, identify financial failures in real time, and track exactly which customer paid for which booking without needing to execute complex cross-reference queries.
+This view consolidates data from five core transactional and operational tables of the acquired sector to provide a centralized overview of billing statuses, customer cash flow, and operational costs. At the single-record level, the view displays critical details for every captured payment, including financial transaction data (payment ID, exact amount, timestamp, and collection statuses), the linked booking ID, the assigned hotel alongside its nightly rate, and the operating airline. By establishing this direct link, the collection, accounting, and operations departments can perform targeted audits on the sector's revenue, identify financial failures in real time, analyze product profitability (hotel and flight costs versus payment amounts), and track exactly what resources were booked for each transaction without needing to execute complex cross-reference queries.
 
-<img width="1553" height="1066" alt="image" src="https://github.com/user-attachments/assets/cba77d26-d971-4f9b-a85f-d36a2d9e9f24" />
+<img width="1290" height="1095" alt="image" src="https://github.com/user-attachments/assets/7c6b750e-79dc-4e30-bab0-735a53cb550d" />
 
 ### Execution of Queries on Views
 The Queries on Views are implemented in the file:📜 **[View `QueriesViews.sql`](Stage3/QueriesViews.sql)**.
@@ -780,22 +780,23 @@ The Queries on Views are implemented in the file:📜 **[View `QueriesViews.sql`
 ##### Query 1 
 This query filters and evaluates high-value confirmed transactions from the created view. It retrieves the booking ID, the customer's full name, the package name, and its price for all records where the booking status is finalized (Confirmed) and the package price exceeds 1500 units. The results are sorted in descending order by price, providing management and client relations teams with immediate visibility into the top-tier premium transactions for further operational tracking and dedicated service.
 
-<img width="1511" height="820" alt="image" src="https://github.com/user-attachments/assets/d88e70a0-aa80-41d7-83ce-5bbcd64d7aa8" />
+<img width="1476" height="837" alt="image" src="https://github.com/user-attachments/assets/2d31e6d3-4480-4d75-b115-33d42df3e3f6" />
+
 
 ##### Query 2 
 This query generates an analytical summary report to assess the overall sales performance of each travel package within the original sector. By grouping the view's data by the package name (GROUP BY), the query applies aggregate functions to calculate the total number of orders placed for each package (COUNT) and the cumulative revenue generated (SUM of the package price). The output is sorted in descending order by total revenue, allowing operations and marketing managers to instantly identify the most profitable and popular packages across the organization.
 
-<img width="1464" height="443" alt="image" src="https://github.com/user-attachments/assets/c415abfd-5467-4591-bf1e-6bf31cb3d333" />
+<img width="1517" height="489" alt="image" src="https://github.com/user-attachments/assets/ac641777-9269-4c5e-a372-04c2daeb0fd2" />
 
 #### Creating the Queries in the database we received-
 ##### Query 1 
-This query targets and isolates high-value failed financial transactions within the acquired sector's view. It retrieves the payment ID, exact transaction amount, linked booking ID, and the customer's full name for all records where the payment status is explicitly marked as 'Failed' and the transaction value exceeds 1000 units. The output is sorted in descending order by the amount, providing the collections department with an immediate action list to resolve high-priority billing and clearance issues.
+This query targets and isolates high-value failed financial transactions within the acquired sector's view. It retrieves the payment ID, exact transaction amount, linked booking ID, and the customer's full name for all records where the payment status is explicitly marked as 'Failed' and the transaction value exceeds 1500 units. The output is sorted in descending order by the amount, providing the collections department with an immediate action list to resolve high-priority billing and clearance issues.
 
-<img width="1548" height="827" alt="image" src="https://github.com/user-attachments/assets/6b620825-cdf0-4ae4-a448-028a4a50b3aa" />
+<img width="1464" height="845" alt="image" src="https://github.com/user-attachments/assets/61fc4049-677d-4c49-8f9f-95a681e30a57" />
 
 ##### Query 2 
-This query generates an executive financial summary report analyzing the distribution of revenue across different transaction states. By grouping the consolidated data by payment status (GROUP BY), the query utilizes aggregate functions to count the total number of transactions within each category (COUNT) and calculate the cumulative revenue generated (SUM). The results are ordered by total revenue in descending order, offering the accounting department an instant overview of successfully realized cash flow (Paid) versus outstanding or pending balances (Pending).
+This query generates a multi-dimensional financial performance report that analyzes revenue distribution across both operating airlines and transaction states simultaneously. By grouping the consolidated data by two distinct dimensions—operating airline and payment status—the query applies aggregate functions to determine the exact volume of bookings (COUNT) and the cumulative revenue generated (SUM) for every specific combination. The resulting output is ordered by total revenue in descending order, providing management with a granular, strategic view of which airline partnerships drive the highest successfully realized cash flow, while instantly highlighting exposure to outstanding balances or failed transactions across different carriers.
 
-<img width="1445" height="378" alt="image" src="https://github.com/user-attachments/assets/c8a6fdfc-500e-4784-bcf2-9d79afa638a9" />
+<img width="1130" height="641" alt="image" src="https://github.com/user-attachments/assets/0f1b2eeb-34a3-4335-bda0-b411a0554e40" />
 
 

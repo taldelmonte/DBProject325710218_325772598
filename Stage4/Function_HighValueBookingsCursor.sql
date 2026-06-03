@@ -110,3 +110,18 @@ EXCEPTION
         RAISE;
 END;
 $$;
+
+------------------------ בדיקת פונקציה 2
+-- שלב ראשון
+ROLLBACK;
+
+BEGIN;
+
+SELECT public.fn_high_value_bookings_cursor(1500, NULL);
+
+-- שלב שני
+
+FETCH ALL FROM high_value_bookings_cursor;
+
+-- שלב שלישי
+COMMIT;

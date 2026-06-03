@@ -1,64 +1,41 @@
 DROP PROCEDURE IF EXISTS public.pr_assign_agents_to_unassigned_bookings(INTEGER);
 
 CREATE OR REPLACE PROCEDURE public.pr_assign_agents_to_unassigned_bookings(
-    p_max_bookings_per_agent INTEGER DEFAULT 100000
+    p_limit INTEGER DEFAULT 10
 )
 LANGUAGE plpgsql
 AS $$
 DECLARE
     v_booking_rec RECORD;
-    v_agent_rec RECORD;
-
-    v_total_agents INTEGER := 0;
+    v_agent_id INTEGER;
     v_assigned_count INTEGER := 0;
-    v_skipped_count INTEGER := 0;
 BEGIN
-    IF p_max_bookings_per_agent IS NULL OR p_max_bookings_per_agent <= 0 THEN
-        RAISE EXCEPTION 'Maximum bookings per agent must be positive. Given: %',
-            p_max_bookings_per_agent;
+    IF p_limit IS NULL OR p_limit <= 0 THEN
+        RAISE EXCEPTION 'Limit must be positive. Given: %', p_limit;
     END IF;
 
-    SELECT COUNT(*)
-    INTO v_total_agents
-    FROM public.agents;
+    SELECT agent_id
+    INTO v_agent_id
+    FROM public.agents
+    ORDER BY agent_id
+    LIMIT 1;
 
-    IF v_total_agents = 0 THEN
+    IF v_agent_id IS NULL THEN
         RAISE EXCEPTION 'Cannot assign agents because agents table is empty';
     END IF;
 
     FOR v_booking_rec IN
-        SELECT
-            bookingid,
-            bookingdate,
-            customerid,
-            packageid,
-            travelers_count
+        SELECT bookingid
         FROM public.booking
         WHERE agent_id IS NULL
-        ORDER BY bookingdate NULLS LAST, bookingid
+        ORDER BY bookingid
+        LIMIT p_limit
     LOOP
-        SELECT
-            a.agent_id,
-            CONCAT(a.first_name, ' ', a.last_name) AS agent_full_name,
-            COUNT(b.bookingid) AS current_bookings_count
-        INTO v_agent_rec
-        FROM public.agents a
-        LEFT JOIN public.booking b
-            ON b.agent_id = a.agent_id
-        GROUP BY a.agent_id, a.first_name, a.last_name
-        ORDER BY COUNT(b.bookingid), a.agent_id
-        LIMIT 1;
+        UPDATE public.booking
+        SET agent_id = v_agent_id
+        WHERE bookingid = v_booking_rec.bookingid;
 
-        IF v_agent_rec.current_bookings_count >= p_max_bookings_per_agent THEN
-            v_skipped_count := v_skipped_count + 1;
-
-        ELSE
-            UPDATE public.booking
-            SET agent_id = v_agent_rec.agent_id
-            WHERE bookingid = v_booking_rec.bookingid;
-
-            v_assigned_count := v_assigned_count + 1;
-        END IF;
+        v_assigned_count := v_assigned_count + 1;
     END LOOP;
 
     INSERT INTO public.program_log (
@@ -68,7 +45,7 @@ BEGIN
     )
     VALUES (
         'pr_assign_agents_to_unassigned_bookings',
-        'Assigned agents to bookings without agents. Skipped: ' || v_skipped_count,
+        'Assigned one agent to up to ' || p_limit || ' bookings without agent',
         v_assigned_count
     );
 

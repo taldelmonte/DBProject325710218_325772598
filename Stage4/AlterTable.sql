@@ -21,17 +21,3 @@ CREATE TABLE IF NOT EXISTS public.customer_summary_history (
         REFERENCES public.customer(customerid)
 );
 
-CREATE TABLE IF NOT EXISTS public.package_price_history (
-    history_id SERIAL PRIMARY KEY,
-    packageid INTEGER NOT NULL,
-    old_price NUMERIC(12,2),
-    new_price NUMERIC(12,2),
-    hotel_cost NUMERIC(12,2),
-    flight_cost NUMERIC(12,2),
-    nights_count INTEGER,
-    markup_percent NUMERIC(5,2),
-    changed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT fk_package_price_history_package
-        FOREIGN KEY (packageid)
-        REFERENCES public.travelpackage(packageid)
-);

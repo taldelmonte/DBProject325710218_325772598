@@ -130,3 +130,22 @@ EXCEPTION
         RAISE;
 END;
 $$;
+
+--------------------------------- בדיקת פונקציה 1
+
+SELECT *
+FROM public.fn_customer_booking_summary(1);
+
+SELECT *
+FROM public.customer_summary_history
+ORDER BY summary_id DESC
+LIMIT 5;
+
+SELECT *
+FROM public.program_log
+ORDER BY log_id DESC
+LIMIT 5;
+
+-- בדיקת חריגה
+SELECT *
+FROM public.fn_customer_booking_summary(-999);

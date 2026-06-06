@@ -1,0 +1,50 @@
+DROP TRIGGER IF EXISTS trg_validate_travelers_count ON public.booking;
+DROP FUNCTION IF EXISTS public.fn_trg_validate_travelers_count();
+
+CREATE OR REPLACE FUNCTION public.fn_trg_validate_travelers_count()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    -- אם מספר הנוסעים ריק, נגדיר ברירת מחדל 1
+    IF NEW.travelers_count IS NULL THEN
+        NEW.travelers_count := 1;
+    END IF;
+
+    -- אם מספר הנוסעים קטן או שווה לאפס, נזרוק שגיאה
+    IF NEW.travelers_count <= 0 THEN
+        RAISE EXCEPTION
+            'travelers_count must be positive. booking_id=%, travelers_count=%',
+            NEW.bookingid,
+            NEW.travelers_count;
+    END IF;
+
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER trg_validate_travelers_count
+BEFORE INSERT OR UPDATE OF travelers_count
+ON public.booking
+FOR EACH ROW
+EXECUTE FUNCTION public.fn_trg_validate_travelers_count();
+
+-------------- בדיקות טריגר 2
+--בדיקת ערך ריק שהופך ל1
+SELECT bookingid, travelers_count
+FROM public.booking
+ORDER BY bookingid
+LIMIT 5;
+
+UPDATE public.booking
+SET travelers_count = NULL
+WHERE bookingid = 1;
+
+SELECT bookingid, travelers_count
+FROM public.booking
+WHERE bookingid = 1;
+
+-- בדיקת ערך שלילי זורק שגיאה
+UPDATE public.booking
+SET travelers_count = -3
+WHERE bookingid = 1;

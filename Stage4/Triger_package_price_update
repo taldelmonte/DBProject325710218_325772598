@@ -1,0 +1,94 @@
+-------- triger 1
+DROP TRIGGER IF EXISTS trg_validate_package_price_update ON public.travelpackage;
+DROP FUNCTION IF EXISTS public.fn_trg_validate_package_price_update();
+
+CREATE OR REPLACE FUNCTION public.fn_trg_validate_package_price_update()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+DECLARE
+    v_confirmed_bookings_count INTEGER := 0;
+    v_change_percent NUMERIC(10,2);
+BEGIN
+    IF NEW.price IS NULL THEN
+        RAISE EXCEPTION 'Package price cannot be NULL. package_id=%', NEW.packageid;
+    END IF;
+
+    IF NEW.price <= 0 THEN
+        RAISE EXCEPTION 'Package price must be positive. package_id=%, new_price=%',
+            NEW.packageid, NEW.price;
+    END IF;
+
+    IF OLD.price IS NOT NULL AND OLD.price > 0 THEN
+        v_change_percent :=
+            ROUND(ABS((NEW.price - OLD.price) / OLD.price * 100), 2);
+    ELSE
+        v_change_percent := 0;
+    END IF;
+
+    SELECT COUNT(*)
+    INTO v_confirmed_bookings_count
+    FROM public.booking b
+    WHERE b.packageid = NEW.packageid
+      AND b.status = 'Confirmed';
+
+    IF v_confirmed_bookings_count > 0
+       AND v_change_percent > 30 THEN
+
+        RAISE EXCEPTION
+            'Cannot change package price by more than 30%% when confirmed bookings exist. package_id=%, confirmed_bookings=%, old_price=%, new_price=%, change_percent=%',
+            NEW.packageid,
+            v_confirmed_bookings_count,
+            OLD.price,
+            NEW.price,
+            v_change_percent;
+    END IF;
+
+    IF OLD.price IS DISTINCT FROM NEW.price THEN
+        INSERT INTO public.program_log (
+            program_name,
+            action_description,
+            affected_rows
+        )
+        VALUES (
+            'trg_validate_package_price_update',
+            'Approved package price update. package_id=' || NEW.packageid ||
+            ', package_name=' || COALESCE(NEW.packagename, 'Unknown') ||
+            ', old_price=' || COALESCE(OLD.price::TEXT, 'NULL') ||
+            ', new_price=' || NEW.price ||
+            ', change_percent=' || v_change_percent ||
+            ', confirmed_bookings=' || v_confirmed_bookings_count,
+            1
+        );
+    END IF;
+
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER trg_validate_package_price_update
+BEFORE UPDATE OF price ON public.travelpackage
+FOR EACH ROW
+EXECUTE FUNCTION public.fn_trg_validate_package_price_update();
+
+-- בדיקה טריגר 1
+
+SELECT packageid, packagename, price
+FROM public.travelpackage
+WHERE price IS NOT NULL
+ORDER BY packageid
+LIMIT 10;
+
+UPDATE public.travelpackage
+SET price = price * 1.05
+WHERE packageid = 1;
+
+SELECT *
+FROM public.program_log
+WHERE program_name = 'trg_validate_package_price_update'
+ORDER BY log_id DESC
+LIMIT 5;
+
+UPDATE public.travelpackage
+SET price = -100
+WHERE packageid = 1;

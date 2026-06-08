@@ -29,6 +29,10 @@ Submitted by Tal Delmonte and Tamar Levenstein.
 -  [Creation of Database Views](#creation-of-database-views)
 -  [Execution of Queries on Views](#execution-of-queries-on-views)
 
+programming
+[Phase 4: Programming](#phase-4-programming)
+-  [Main-customer and agents](#main-customer-and-agents)
+-  [Main-cursor and prices](#main-cursor-and-prices)
 
 
 ## Phase 1: Design and Build the Database
@@ -799,4 +803,44 @@ This query generates a multi-dimensional financial performance report that analy
 
 <img width="1130" height="641" alt="image" src="https://github.com/user-attachments/assets/0f1b2eeb-34a3-4335-bda0-b411a0554e40" />
 
+## Phase 4: Programming
+### Main -customer and agents
+The main 1 implemented in the file:📜 **[View `main-customer and agents.sql`](Stage4/main_customer_and_agents.sql)**.
+
+This program is structured as an anonymous block (DO $$) designed to execute an integrated business workflow. It combines data retrieval and financial calculations for customers with automated back-office operations, specifically the automatic assignment of travel agents to unassigned bookings.
+The program demonstrates a comprehensive integration of advanced PL/pgSQL programming constructs:
+- Array Interation (FOREACH): Dynamically loops through a collection of customer IDs, testing both valid and invalid records.
+- Exception Handling Mechanism (EXCEPTION): Utilizes localized inner blocks to isolate execution steps, preventing the entire program from crashing when encountering invalid inputs.
+- Conditional Branching (IF/ELSE): Evaluates business criteria to direct application logic and format descriptive outputs.
+- Data Manipulation Language (DML): Actively modifies database state and monitors table records before and after invoking the core business logic.
+
+Participating Components and Operational Logic:
+
+#### The Function public.fn_customer_booking_summary
+The function accepts a customer ID (p_customer_id) and returns a table structure (RETURNS TABLE) containing a single aggregated row: the customer's full name, their total number of bookings, the count of confirmed bookings, the count of cancelled bookings, the number of failed payments, and the total monetary sum of successfully completed payments.
+what is do:
+
+- It first performs a validation check against the customer table to verify if the ID exists. If the customer is missing, it triggers a custom error using RAISE EXCEPTION.
+- It declares and opens an Explicit Cursor, performing an inner join between the booking and payment tables filtered by the specific customer ID.
+- It iterates through the dataset via a standard LOOP construct into a RECORD variable, incrementing counters conditionally (e.g., separating 'Confirmed' vs 'Cancelled' booking statuses).
+- Upon completion, it writes a trace log into public.program_log and returns the aggregated record using RETURN QUERY.
+- 
+The The Function public.fn_customer_booking_summary implemented in the file:📜 **[View `fn_customer_booking_summary.sql`](Stage4/Function__CustomerBookingSummary.sql)**.
+
+
+#### The Stored Procedure public.pr_assign_agents_to_unassigned_bookings
+This procedure is engineered to perform a bulk operational update on the database. It scans the system for bookings created without an assigned agent (agent_id IS NULL) and automatically assigns an active travel agent. It accepts a limitation parameter (p_limit) to restrict the number of rows modified in a single execution.
+
+what is do:
+- It targets and retrieves the first available agent ID from the agents table.
+- It initializes a FOR loop over the unassigned booking records, enforcing the maximum row limit provided by the input argument.
+- For each targeted row, it executes an active UPDATE (DML) statement, setting the agent_id to the selected agent.
+- Finally, it records the total number of successfully updated rows into the system logs table (program_log).
+
+<img width="2175" height="1168" alt="image" src="https://github.com/user-attachments/assets/09beca8a-bf3e-40d6-8285-e366362958b7" />
+
+The program execution output in the Messages tab definitively demonstrates the accuracy of the core business logic and the successful integration between the various system components. In the first phase of the execution, the function fn_customer_booking_summary accurately retrieved and processed live database records for Customer 1 (35 bookings, 144,884.99 NIS) and Customer 2 (34 bookings, 167,459.22 NIS), validating the proper operation of the explicit cursor and internal loops. Furthermore, the implementation of the EXCEPTION handling block proved the program's robustness; the error triggered by the non-existent Customer ID -999 was gracefully caught and logged without causing the entire script to crash. In the second phase, a clear database modification (DML) was verified through the stored procedure pr_assign_agents_to_unassigned_bookings. The system metrics confirm that the volume of unassigned bookings without an agent decreased in real-time from 17,395 to 17,390. This precise adherence to the 5-row restriction defined by the Limit parameter provides concrete evidence of successful transaction management and data manipulation, fully satisfying all stage requirements.
+
+### Main -cursor and prices
+The main 1 implemented in the file:📜 **[View `main-cursor and prices.sql`](Stage4/main_cursor_and_prices.sql)**.
 

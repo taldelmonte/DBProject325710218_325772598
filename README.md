@@ -31,8 +31,8 @@ Submitted by Tal Delmonte and Tamar Levenstein.
 
 programming
 [Phase 4: Programming](#phase-4-programming)
--  [Main-customer and agents](#main-customer-and-agents)
--  [Main-cursor and prices](#main-cursor-and-prices)
+-  [Main customer and agents](#main-customer-and-agents)
+-  [Main cursor and prices](#main-cursor-and-prices)
 
 
 ## Phase 1: Design and Build the Database
@@ -804,7 +804,7 @@ This query generates a multi-dimensional financial performance report that analy
 <img width="1130" height="641" alt="image" src="https://github.com/user-attachments/assets/0f1b2eeb-34a3-4335-bda0-b411a0554e40" />
 
 ## Phase 4: Programming
-### Main -customer and agents
+### Main customer and agents
 The main 1 implemented in the file:📜 **[View `main-customer and agents.sql`](Stage4/main_customer_and_agents.sql)**.
 
 This program is structured as an anonymous block (DO $$) designed to execute an integrated business workflow. It combines data retrieval and financial calculations for customers with automated back-office operations, specifically the automatic assignment of travel agents to unassigned bookings.
@@ -841,6 +841,37 @@ what is do:
 
 The program execution output in the Messages tab definitively demonstrates the accuracy of the core business logic and the successful integration between the various system components. In the first phase of the execution, the function fn_customer_booking_summary accurately retrieved and processed live database records for Customer 1 (35 bookings, 144,884.99 NIS) and Customer 2 (34 bookings, 167,459.22 NIS), validating the proper operation of the explicit cursor and internal loops. Furthermore, the implementation of the EXCEPTION handling block proved the program's robustness; the error triggered by the non-existent Customer ID -999 was gracefully caught and logged without causing the entire script to crash. In the second phase, a clear database modification (DML) was verified through the stored procedure pr_assign_agents_to_unassigned_bookings. The system metrics confirm that the volume of unassigned bookings without an agent decreased in real-time from 17,395 to 17,390. This precise adherence to the 5-row restriction defined by the Limit parameter provides concrete evidence of successful transaction management and data manipulation, fully satisfying all stage requirements.
 
-### Main -cursor and prices
-The main 1 implemented in the file:📜 **[View `main-cursor and prices.sql`](Stage4/main_cursor_and_prices.sql)**.
+### Main cursor and prices
+The main 2 implemented in the file:📜 **[View `main-cursor and prices.sql`](Stage4/main_cursor_and_prices.sql)**.
 
+This program is structured as an anonymous block (DO $$) designed to execute an advanced business workflow. It integrates the retrieval of top-tier (VIP) transactional data with conditional, bulk price adjustments for travel packages based on real-time hotel performance metrics.
+The program demonstrates a seamless integration of complex PL/pgSQL programming elements:
+- Dynamic Cursor Management (REFCURSOR): Receives an open cursor reference from an external function and independently manages data retrieval within the main block.
+- Manual Fetch Iteration (LOOP and FETCH): Maintains full operational control over row-by-row data streaming from the cursor, applying customized exit criteria.
+- Dynamic Target Row Identification: Employs table joins and row limitations (LIMIT) to systematically isolate specific target records that trigger the core business logic.
+- Conditional Bulk Modifications (Bulk DML): Invokes a stored procedure that adjusts product pricing based on data intersected from related tables, followed by a conditional evaluation to verify the modification.
+
+Participating Components and Operational Logic:
+
+#### The Function public.fn_high_value_bookings_cursor
+What it displays and returns: This function is designed to identify the highest-value VIP bookings in the system. It accepts a minimum price threshold parameter (p_min_amount) and returns a reference pointer to a dynamic cursor (REFCURSOR) containing the qualifying booking records, sorted from highest to lowest value.
+
+what is do:
+- The function initializes an internal transaction context and defines a REFCURSOR variable.
+- It actively opens a query mapping (OPEN ... FOR) that joins the booking, customer, and travel package tables, filtering the dataset by the provided minimum threshold argument.
+- Instead of consuming the data internally, it keeps the cursor open and returns the cursor reference string back to the calling main program, drastically reducing server memory overhead.
+
+The The Function  public.fn_high_value_bookings_cursor implemented in the file:📜 **[View `fn_high_value_bookings_cursor.sql`](Stage4/Function__HighvalueBookingCursor.sql)**.
+
+#### The Stored Procedure public.pr_update_package_prices_by_hotel_rating
+What it displays and returns: This procedure executes a bulk, controlled pricing adjustment within the travel packages table (travelpackage) based on the latest performance ratings found in the associated hotels table. It takes an increase percentage for premium hotels, a discount percentage for lower-rated hotels, and an execution row limit as parameters.
+
+what is do:
+- It initializes a FOR loop over the package records, establishing an inner join with the hotels table to evaluate the live rating column.
+- Utilizing an IF condition, it identifies top-performing hotels (ratings above 4.5) and updates their package prices upward by the specified increase percentage.
+- Similarly, for lower-performing hotels (ratings below 3.0), it applies the discount percentage downward to make those packages more commercially competitive.
+- The procedure strictly enforces the maximum updated row cap per execution based on the provided Limit parameter.
+
+<img width="1502" height="967" alt="image" src="https://github.com/user-attachments/assets/5986500a-8dea-4847-b8aa-0f950643ab71" />
+
+he second program execution output in the Messages tab, as displayed in image_97330b.png, definitively demonstrates the accuracy of the complex core business logic and the successful integration between the various advanced system components. In the first phase of the execution, the function fn_high_value_bookings_cursor successfully opened and passed a REFCURSOR variable, from which the main block manually fetched the top 3 high-value VIP transactions (valued at exactly 17,229.89 NIS each) for customers Tucky Lebbon, Yancey Muggleston, and Bartholomeus Rewcastle, validating the proper operation of dynamic cursor streaming. In the second phase, a clear database modification (DML) and dynamic capability were verified through the stored procedure pr_update_package_prices_by_hotel_rating. The system automatically isolated Package ID 501 (Vegetable Potstickers), which is linked to a hotel with a low rating of 1.0, and successfully applied the targeted 10% discount clause. As documented in the SUCCESS log trace, the package price was updated in real-time from 42.52 NIS to 38.27 NIS, providing concrete evidence of flawless conditional bulk data manipulation and transaction management, fully satisfying all stage requirements.

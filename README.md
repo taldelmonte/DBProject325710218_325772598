@@ -29,10 +29,11 @@ Submitted by Tal Delmonte and Tamar Levenstein.
 -  [Creation of Database Views](#creation-of-database-views)
 -  [Execution of Queries on Views](#execution-of-queries-on-views)
 
-programming
+
 [Phase 4: Programming](#phase-4-programming)
 -  [Main customer and agents](#main-customer-and-agents)
 -  [Main cursor and prices](#main-cursor-and-prices)
+- [Database Triggers and Constraints Enforcement](#database-triggers-and-constraints-enforcement)
 
 
 ## Phase 1: Design and Build the Database
@@ -875,3 +876,35 @@ what is do:
 <img width="1502" height="967" alt="image" src="https://github.com/user-attachments/assets/5986500a-8dea-4847-b8aa-0f950643ab71" />
 
 he second program execution output in the Messages tab, as displayed in image_97330b.png, definitively demonstrates the accuracy of the complex core business logic and the successful integration between the various advanced system components. In the first phase of the execution, the function fn_high_value_bookings_cursor successfully opened and passed a REFCURSOR variable, from which the main block manually fetched the top 3 high-value VIP transactions (valued at exactly 17,229.89 NIS each) for customers Tucky Lebbon, Yancey Muggleston, and Bartholomeus Rewcastle, validating the proper operation of dynamic cursor streaming. In the second phase, a clear database modification (DML) and dynamic capability were verified through the stored procedure pr_update_package_prices_by_hotel_rating. The system automatically isolated Package ID 501 (Vegetable Potstickers), which is linked to a hotel with a low rating of 1.0, and successfully applied the targeted 10% discount clause. As documented in the SUCCESS log trace, the package price was updated in real-time from 42.52 NIS to 38.27 NIS, providing concrete evidence of flawless conditional bulk data manipulation and transaction management, fully satisfying all stage requirements.
+
+### Database Triggers and Constraints Enforcement
+
+This section details the automated business rules and data integrity constraints enforced at the database level using PL/pgSQL database triggers. These triggers serve as systemic "gatekeepers" that dynamically intercept data manipulation events (`BEFORE INSERT` / `BEFORE UPDATE`) to validate logic and protect the database from illegal states.
+
+---
+
+#### Trigger 1: Package Price Modification Guard
+The trigger `trg_validate_package_price_update` is implemented in the file: 📜 **[View `trg_validate_package_price_update.sql`](Stage4/Triger_packge__price_update.sql)**.
+
+This row-level trigger is explicitly bound as a `BEFORE UPDATE OF price` on the `public.travelpackage` table. It ensures that pricing adjustments strictly adhere to commercial limitations and technical standards before changes are permanently committed to disk.
+
+**What it does:**
+- **Technical Integrity Check:** Validates that incoming values are neither `NULL` nor non-positive (zero or negative). If an illegal value like `-100` is submitted, it halts execution immediately using `RAISE EXCEPTION`.
+- **Dynamic Variance Computation:** Evaluates the relative percentage difference between the historical cost (`OLD.price`) and the proposed cost (`NEW.price`).
+- **Customer Protection Rule:** Queries the `public.booking` table to scan for active sales (`status = 'Confirmed'`). If a verified purchase exists for that package, the trigger restricts pricing modifications from exceeding a **30% variance threshold** to ensure system stability and fair client billing.
+- **Automated Audit Logging:** Upon passing all verification checks, it logs a comprehensive telemetry trace (old price, new price, percentage change, and active booking metrics) straight into `public.program_log`.
+
+> **Verification Scenario Test:** Applying a standard 5% price increase successfully completes and generates a clean audit record in the telemetry table. Attempting to update a package price to `-100` triggers Stage 1 of the validation loop, throwing an explicit system error and forcing an immediate database **Rollback**.
+
+---
+
+#### Trigger 2: Booking Travelers Count Sanitizer
+The trigger `trg_validate_travelers_count` is implemented in the file: 📜 **[View `trg_validate_travelers_count.sql`](Stage4/Triger_validate_travelers_count.sql)**.
+
+This row-level sanitizer runs as a `BEFORE INSERT OR UPDATE OF travelers_count` on the `public.booking` table. It guarantees that any document entering the transaction stream holds a logically sound quantity of participating passengers.
+
+**What it does:**
+- **Automated Data Correction:** Intercepts missing configurations where the user forgot to specify the group size (`NEW.travelers_count IS NULL`) and overrides the parameter to a logical system default of `1` instead of throwing a disruptive crash error.
+- **Physical Boundary Enforcement:** Acts as an unyielding boundary condition by explicitly checking for zero or negative values (`NEW.travelers_count <= 0`). Because an itinerary cannot accommodate a zero or negative headcount, the trigger drops the execution immediately with a custom `RAISE EXCEPTION`.
+
+> **Verification Scenario Test:** Emitting an update statement assigning `NULL` to the traveler count of a booking results in an automatic runtime conversion to `1` by the trigger, which can be immediately proven with a subsequent `SELECT` query. Conversely, injecting a value of `-3` trips the second conditional guard clause, raising a red execution alert and completely blocking the entry from mutating database states.

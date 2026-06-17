@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER_SECRET}
+      POSTGRES_PASSWORD: ${DB_PASSWORD_SECRET}
+      POSTGRES_DB: ${DB_NAME_SECRET}
+    ports:
+      - "5433:5432"
+    volumes:
+      - updated_project_postgres_data:/var/lib/postgresql/data
+    networks:
+      - updated_project_network
+
+  pgadmin:
+    image: dpage/pgadmin4
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+    ports:
+      - "8081:80"
+    depends_on:
+      - db
+    volumes:
+      - updated_project_pgadmin_data:/var/lib/pgadmin
+    networks:
+      - updated_project_network
+
+volumes:
+  updated_project_postgres_data:
+  updated_project_pgadmin_data:
+
+networks:
+  updated_project_network:

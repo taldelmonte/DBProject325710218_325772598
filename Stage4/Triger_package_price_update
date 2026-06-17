@@ -1,7 +1,6 @@
--------- triger 1
-DROP TRIGGER IF EXISTS trg_validate_package_price_update ON public.travelpackage;
+------------ TRIGGER 1: Price Validation & Audit Logging ------------DROP TRIGGER IF EXISTS trg_validate_package_price_update ON public.travelpackage;
 DROP FUNCTION IF EXISTS public.fn_trg_validate_package_price_update();
-
+-- Create or replace the trigger execution function
 CREATE OR REPLACE FUNCTION public.fn_trg_validate_package_price_update()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -10,28 +9,31 @@ DECLARE
     v_confirmed_bookings_count INTEGER := 0;
     v_change_percent NUMERIC(10,2);
 BEGIN
+-- Technical Guard 1: Ensure the incoming price is not missing or set to NULL
     IF NEW.price IS NULL THEN
         RAISE EXCEPTION 'Package price cannot be NULL. package_id=%', NEW.packageid;
     END IF;
-
+-- Technical Guard 2: Ensure the incoming price is a logical positive value
     IF NEW.price <= 0 THEN
         RAISE EXCEPTION 'Package price must be positive. package_id=%, new_price=%',
             NEW.packageid, NEW.price;
     END IF;
-
+-- Calculate the absolute percentage variance if a valid historical price exists
     IF OLD.price IS NOT NULL AND OLD.price > 0 THEN
         v_change_percent :=
             ROUND(ABS((NEW.price - OLD.price) / OLD.price * 100), 2);
     ELSE
+-- Default to 0 variance if there was no previous valid pricing structure
         v_change_percent := 0;
     END IF;
-
+-- Query the booking system to find out how many clients have a 'Confirmed' status on this package
     SELECT COUNT(*)
     INTO v_confirmed_bookings_count
     FROM public.booking b
     WHERE b.packageid = NEW.packageid
       AND b.status = 'Confirmed';
 
+-- Business Rule Enforcement: Block modifications exceeding 30% if confirmed sales exist
     IF v_confirmed_bookings_count > 0
        AND v_change_percent > 30 THEN
 
@@ -44,6 +46,7 @@ BEGIN
             v_change_percent;
     END IF;
 
+-- Audit Logging: If the price has genuinely changed, write a trace record to the logs table
     IF OLD.price IS DISTINCT FROM NEW.price THEN
         INSERT INTO public.program_log (
             program_name,
@@ -61,11 +64,12 @@ BEGIN
             1
         );
     END IF;
-
+-- Allow the approved transaction to pass through and update the database row
     RETURN NEW;
 END;
 $$;
 
+-- Bind the validation function as a BEFORE UPDATE trigger on the price column
 CREATE TRIGGER trg_validate_package_price_update
 BEFORE UPDATE OF price ON public.travelpackage
 FOR EACH ROW

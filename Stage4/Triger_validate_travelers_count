@@ -1,16 +1,20 @@
+------------ TRIGGER 2: Travelers Count Validation & Sanitization ------------
 DROP TRIGGER IF EXISTS trg_validate_travelers_count ON public.booking;
 DROP FUNCTION IF EXISTS public.fn_trg_validate_travelers_count();
 
+-- Create or replace the trigger execution function
 CREATE OR REPLACE FUNCTION public.fn_trg_validate_travelers_count()
 RETURNS TRIGGER
 LANGUAGE plpgsql
 AS $$
 BEGIN
+-- Technical Guard 1: Handle missing values by forcing a logical default of 1 traveler
     -- אם מספר הנוסעים ריק, נגדיר ברירת מחדל 1
     IF NEW.travelers_count IS NULL THEN
         NEW.travelers_count := 1;
     END IF;
 
+-- Business Rule Enforcement: Block any non-positive inputs (zero or negative numbers)
     -- אם מספר הנוסעים קטן או שווה לאפס, נזרוק שגיאה
     IF NEW.travelers_count <= 0 THEN
         RAISE EXCEPTION
@@ -22,6 +26,8 @@ BEGIN
     RETURN NEW;
 END;
 $$;
+
+-- Bind the validation function as a BEFORE INSERT OR UPDATE trigger on the travelers_count column
 
 CREATE TRIGGER trg_validate_travelers_count
 BEFORE INSERT OR UPDATE OF travelers_count

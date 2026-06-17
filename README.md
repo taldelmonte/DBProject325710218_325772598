@@ -884,7 +884,7 @@ This section details the automated business rules and data integrity constraints
 ---
 
 #### Trigger 1: Package Price Modification Guard
-The trigger `trg_validate_package_price_update` is implemented in the file: 📜 **[View `trg_validate_package_price_update.sql`](Stage4/Triger_packge__price_update.sql)**.
+The trigger `trg_validate_package_price_update` is implemented in the file: 📜 **[View `trg_validate_package_price_update.sql`](Stage4/Triger_package_price_update)**.
 
 This row-level trigger is explicitly bound as a `BEFORE UPDATE OF price` on the `public.travelpackage` table. It ensures that pricing adjustments strictly adhere to commercial limitations and technical standards before changes are permanently committed to disk.
 
@@ -899,7 +899,7 @@ This row-level trigger is explicitly bound as a `BEFORE UPDATE OF price` on the 
 ---
 
 #### Trigger 2: Booking Travelers Count Sanitizer
-The trigger `trg_validate_travelers_count` is implemented in the file: 📜 **[View `trg_validate_travelers_count.sql`](Stage4/Triger_validate_travelers_count.sql)**.
+The trigger `trg_validate_travelers_count` is implemented in the file: 📜 **[View `trg_validate_travelers_count.sql`](Stage4/Triger_validate_travelers_count)**.
 
 This row-level sanitizer runs as a `BEFORE INSERT OR UPDATE OF travelers_count` on the `public.booking` table. It guarantees that any document entering the transaction stream holds a logically sound quantity of participating passengers.
 

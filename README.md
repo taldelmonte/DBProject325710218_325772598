@@ -35,6 +35,11 @@ Submitted by Tal Delmonte and Tamar Levenstein.
 -  [Main cursor and prices](#main-cursor-and-prices)
 - [Database Triggers and Constraints Enforcement](#database-triggers-and-constraints-enforcement)
 
+[Phase 5: Graphical User Interface (GUI)](#phase-5-graphical-user-interface-gui)
+-   [1. Application Execution Instructions](#1-application-execution-instructions)
+-   [2. Implementation Methodology and Development Tools](#2-implementation-methodology-and-development-tools)
+-   [3. Application Screenshots and Functional Breakdown](#3-application-screenshots-and-functional-breakdown)
+
 
 ## Phase 1: Design and Build the Database
 ### Introduction
@@ -908,3 +913,47 @@ This row-level sanitizer runs as a `BEFORE INSERT OR UPDATE OF travelers_count` 
 - **Physical Boundary Enforcement:** Acts as an unyielding boundary condition by explicitly checking for zero or negative values (`NEW.travelers_count <= 0`). Because an itinerary cannot accommodate a zero or negative headcount, the trigger drops the execution immediately with a custom `RAISE EXCEPTION`.
 
 > **Verification Scenario Test:** Emitting an update statement assigning `NULL` to the traveler count of a booking results in an automatic runtime conversion to `1` by the trigger, which can be immediately proven with a subsequent `SELECT` query. Conversely, injecting a value of `-3` trips the second conditional guard clause, raising a red execution alert and completely blocking the entry from mutating database states.
+
+
+## Phase 5: Graphical User Interface (GUI)
+### Application Execution Instructions
+#### Introduction and System Purpose
+The **SkyBound Aviation & Travel Management System** is an advanced enterprise logistics platform that integrates and synchronizes flights, hotel accommodations, travel agents, and complex vacation packages. Built upon a stable Client-Server architecture, this responsive desktop application serves as a secure graphical frontend interacting directly with the transactional **PostgreSQL** relational database developed in the earlier phases of this project. 
+
+The system provides a unified interface split into two primary paradigms: a personalized client-facing web portal and a comprehensive administration command center. This ensures data integrity, minimizes operational complexity, and facilitates robust real-time auditing.
+
+#### Critical Prerequisites
+Before executing the application, ensure that the following baseline components are correctly configured and active:
+1. **Active Database Instance:** A local or remote PostgreSQL server (v15+) must be running, housing all database schemas, relational tables, functions, triggers, and procedures compiled in prior phases.
+2. **Credential Synchronization:** Open the configuration script 📜 **[View `database.py`](DBProject325710218_325772598/Stage5/CodeSystem/database.py)** and manually adapt the macro parameters (`DB_NAME`, `DB_USER`, and `DB_PASSWORD`) to align with your active pgAdmin configuration.
+3. **Library Dependencies:** Open your terminal and install the core vector rendering and transaction pipeline extensions by executing:
+   ```bash
+   pip install customtkinter psycopg2-binary
+#### Execution and Navigation Workflow
+Execution and Navigation Workflow
+The platform is hierarchically structured and must always be launched from the main initialization script 📜 **[View `main.py`](DBProject325710218_325772598/Stage5/CodeSystem/main.py)**. Run the following command inside your environment terminal:
+
+Bash
+python main.py
+
+Upon launching, the system displays a secure gatekeeper interface (Role Selection Screen). Users can branch into two isolated pathways:
+Customer Portal: Tailored explicitly for customer operations. Authenticate using an existing integer key (e.g., 1) to browse packages, book single flights, or audit order histories.
+Manager Dashboard: Grants full data administration access. Allows database administrators to manage tables, trigger batch processes, or evaluate analytical indicators.
+
+#### What the Customer Sees (Customer Portal):
+* **Personal Profile Panel:** Displays the authenticated customer's profile data (Full Name, Phone, Email, Country, and Passport Number) fetched directly from the database.
+* **Travel Package Booking Engine:** Allows the user to select a package name and dynamically view its available date options, pricing, and the complete linked flight route.
+* **Independent Flight Booking Module:** Allows the user to select a standalone flight route, specify passenger counts, select a payment method, and automatically generate linked booking and payment records.
+* **Live Booking Ledger:** A centralized personal summary table tracking all the customer's historical and active bookings, flight destinations, vacation packages, and their live payment statuses.
+
+#### What the Manager Sees (Manager Dashboard):
+* **Data Administration Tables (Full CRUD Operations) split into 3 distinct categories:**
+  1. **Customers & Bookings:** Full management of customer profiles, booking schedules (featuring automated ID increments and safe constraint deletion), and global customer payment transactions.
+  2. **Flights & Logistics:** Full management of flight routes, pilot records, active fleet aircraft, destination airports, and the flight operations relationship bridge table.
+  3. **Packages & Agents:** Full management of promotional travel packages, package destination tracking, hotel registries, and professional travel agent profiles.
+* **Advanced Reports, Functions, and Procedures Control Center:**
+  * **Business Queries:** Execution of complex relational and parameterized analytical queries at the click of a button, guided by dynamic parameter input cards featuring italicized help notations.
+  * **Functions:** Triggering of advanced analytical logic (utilizing explicit cursors) that dynamically processes metrics like customer monetary distributions or high-value sales indicators.
+  * **Procedures:** Batch processing modules that actively update transaction entries or auto-assign workflows, showing a real-time, side-by-side data grid comparison ("Old Price vs. New Price") alongside integrated `program_log` audit trails.
+
+

@@ -969,3 +969,32 @@ Manager Dashboard: Grants full data administration access. Allows database admin
 * **Abstract View Rendering (Data Decoupling):** To meet the project guidelines requiring that database foreign keys and strict integer IDs be hidden from end-users, all dataset pipelines were heavily refactored. By executing complex relational `LEFT JOIN` queries at runtime, the system translates digital primary identifiers into clear, human-readable strings (such as hotel names, exact departure/destination cities, and airplane models) directly inside the interface.
 * **Data Integrity & Active Audit Verification:** All CRUD operations and data-handling screens were developed with a strict focus on database constraint rules. The application features active exception fallback blocks that prevent users from deleting active parent keys referenced elsewhere in the schema (such as blocking a customer's deletion if they have active reservations). Furthermore, advanced database procedures are backed by analytical side-by-side grids ("Old Price vs. New Price") and real-time transaction tracking fetched directly from the database `program_log` table.
 
+### Application Screenshots and Functional Breakdown
+#### Introduction & Visual Overview
+This section showcases the live deployment of the **SkyBound** application, illustrating how the Graphical User Interface (GUI) integrates with the database layer. All subsequent screenshots were captured in real time directly from the execution environment and display authentic live records fetched, processed, and updated across the system's underlying tables, functions, and procedures. The interface layout strictly adheres to modern UI/UX design principles, utilizing balanced vector geometry and sleek scrollbars to eliminate visual distortion while maintaining architectural uniformity.
+All application runtime screenshots displayed below can be found directly within the project repository under the following directory path:📁  **[View `Screenshots`](DBProject325710218_325772598/Stage5/Screenshots)**
+
+#### Gateway Authentication & Role Selection Interface
+Upon launching the application, the system presents the central access control window. This interface functions as an architectural gateway, allowing users to branch into their required operational role and workspace:
+
+* **Customer Portal:** Dedicated strictly for customer-facing operations. For evaluation convenience and a seamless user experience, the Customer ID input field is pre-configured with a default value of `1`. This allows immediate, one-click access to the first customer profile inside the active database without requiring manual entry, though any valid alternative ID can be evaluated.
+* **Manager Dashboard:** Designed to grant unrestricted access for database administrators. Clicking this button safely routes the user directly to the centralized data command hub, structural table grids (Full CRUD), and advanced script processing tools.
+
+![Role Selection Screen](DBProject325710218_325772598/Stage5/Screenshots/Screenshot%202026-06-17%20230455.png)
+
+#### Customer Portal View
+The Customer Portal provides a personalized environment designed for retail users. The application dynamically queries records based on the authenticated Customer ID passed from the gateway layer. The visual workspace is organized as follows:
+
+##### 1. Profile Information & Travel Package Booking Engine
+* **Customer Details Panel:** The left section displays complete, live-queried database fields corresponding to the logged-in user profile, including Full Name, Contact Details, Country of Origin, Passport Number, and Date of Birth.
+* **Dynamic Package Engine:** The right section features an interactive drop-down menu allowing users to filter travel packages. Selecting a package name updates a scrollable container showing available departure dates, standalone pricing, and a human-readable flight itinerary route (e.g., converting IDs into clean directional pathways like `Jerusalem → Busdi`). Users can define a custom passenger count and execute database insertions using the dedicated purple submission button.
+
+![Customer Profile and Package Panel](DBProject325710218_325772598/Stage5/Screenshots/Screenshot%202026-06-17%20230504.png)
+
+---
+
+##### 2. Independent Flight Engine & Real-Time Booking Ledger
+* **Standalone Flight Module:** Positioned at the top, this layout provides a clean option to order individual flights without an encompassing vacation bundle. Selecting a flight path dynamically reveals underlying pricing schedules, departure timestamps, and operating airlines. Users can explicitly configure the transaction status, payment gateway method (e.g., Credit Card, PayPal), and passenger counts before committing the data.
+* **Live History Spreadsheet Grid:** Located at the base of the terminal window, this view runs a relational multi-table `LEFT JOIN` query to present a unified historical ledger of all transactions belonging to the user. Instead of cryptic database foreign keys, it renders clear textual identifiers representing flight vectors, promotional package names, exact payment balances, and chronological scheduling data.
+
+![Standalone Flight and Booking History Ledger](DBProject325710218_325772598/Stage5/Screenshots/Screenshot%202026-06-17%20230518.png)

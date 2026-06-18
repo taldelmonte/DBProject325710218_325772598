@@ -36,9 +36,9 @@ Submitted by Tal Delmonte and Tamar Levenstein.
 - [Database Triggers and Constraints Enforcement](#database-triggers-and-constraints-enforcement)
 
 [Phase 5: Graphical User Interface (GUI)](#phase-5-graphical-user-interface-gui)
--   [1. Application Execution Instructions](#1-application-execution-instructions)
--   [2. Implementation Methodology and Development Tools](#2-implementation-methodology-and-development-tools)
--   [3. Application Screenshots and Functional Breakdown](#3-application-screenshots-and-functional-breakdown)
+-   [Application Execution Instructions](#1-application-execution-instructions)
+-   [Implementation Methodology and Development Tools](#2-implementation-methodology-and-development-tools)
+-   [Application Screenshots and Functional Breakdown](#3-application-screenshots-and-functional-breakdown)
 
 
 ## Phase 1: Design and Build the Database
@@ -956,4 +956,16 @@ Manager Dashboard: Grants full data administration access. Allows database admin
   * **Functions:** Triggering of advanced analytical logic (utilizing explicit cursors) that dynamically processes metrics like customer monetary distributions or high-value sales indicators.
   * **Procedures:** Batch processing modules that actively update transaction entries or auto-assign workflows, showing a real-time, side-by-side data grid comparison ("Old Price vs. New Price") alongside integrated `program_log` audit trails.
 
+
+### Implementation Methodology and Development Tools
+
+#### Development Tools & Technological Stack
+* **Integrated Development Environment (IDE):** The entire application source code was engineered, refactored, and compiled using **JetBrains PyCharm**, utilizing isolated virtual python environments (`.venv`) to ensure total package compatibility and version uniformity.
+* **Graphical Interface Architecture (UI/UX):** The desktop visual layer was developed by merging Python’s native **Tkinter** layout engine with the modern **CustomTkinter (ctk)** extension framework. This architectural setup allowed the implementation of fluid vector scaling, symmetric window structures, an elegant dark/light theme palette (Deep Blue), and sleek custom-rendered vector canvas scrollbars (`CTkScrollbar`).
+* **Database Driver & Connectivity:** Real-time client-to-server data streams and transactional operations are handled securely against the **PostgreSQL** database server using the official **psycopg2** driver, providing total mitigation against SQL Injection vulnerabilities.
+
+#### Implementation Methodology & System Design
+* **Separation of Concerns & User-Centric Design:** Built on a reliable Client-Server architecture, the system enforces a strict operational separation between two user paradigms. The **Customer Portal** focuses purely on a smooth, intuitive transaction experience, while the **Manager Dashboard** is structured as a powerful administrative command hub with full system capabilities.
+* **Abstract View Rendering (Data Decoupling):** To meet the project guidelines requiring that database foreign keys and strict integer IDs be hidden from end-users, all dataset pipelines were heavily refactored. By executing complex relational `LEFT JOIN` queries at runtime, the system translates digital primary identifiers into clear, human-readable strings (such as hotel names, exact departure/destination cities, and airplane models) directly inside the interface.
+* **Data Integrity & Active Audit Verification:** All CRUD operations and data-handling screens were developed with a strict focus on database constraint rules. The application features active exception fallback blocks that prevent users from deleting active parent keys referenced elsewhere in the schema (such as blocking a customer's deletion if they have active reservations). Furthermore, advanced database procedures are backed by analytical side-by-side grids ("Old Price vs. New Price") and real-time transaction tracking fetched directly from the database `program_log` table.
 

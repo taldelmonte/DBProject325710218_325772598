@@ -930,6 +930,7 @@ Before executing the application, choose one of the following deployment paths d
 3. **Library Dependencies:** Open your terminal and install the core vector rendering and transaction pipeline extensions by executing:
 ```bash
    pip install customtkinter psycopg2-binary
+```
 
 #### Option B: Isolated Docker Deployment
 If you prefer to run the entire stack (including both the database instance and the frontend application) within an isolated containerized environment without local Python or PostgreSQL installations:
@@ -951,7 +952,7 @@ To automatically orchestrate, build, and launch the unified application containe
 ```bash
 cd Stage5/CodeSystem
 docker-compose up --build
-
+```
 ---
 
 Upon launching, the system displays a secure gatekeeper interface (Role Selection Screen). Users can branch into two isolated pathways:

@@ -998,3 +998,148 @@ The Customer Portal provides a personalized environment designed for retail user
 * **Live History Spreadsheet Grid:** Located at the base of the terminal window, this view runs a relational multi-table `LEFT JOIN` query to present a unified historical ledger of all transactions belonging to the user. Instead of cryptic database foreign keys, it renders clear textual identifiers representing flight vectors, promotional package names, exact payment balances, and chronological scheduling data.
 
 ![Standalone Flight and Booking History Ledger](DBProject325710218_325772598/Stage5/Screenshots/Screenshot%202026-06-17%20230518.png)
+
+#### Manager Dashboard View
+
+The Manager Dashboard functions as the centralized command, control, and operational hub of the application. This specialized interface is engineered to grant database administrators an all-encompassing operational view and immediate access to every underlying entity within the transactional PostgreSQL database. The interface is meticulously organized into three symmetrical layout columns managing complete CRUD operations, complemented by advanced control and navigation triggers at the base:
+
+##### Core Administration Modules:
+1. **Customers & Bookings:** Manages all user-facing relational transactions and client profiles. It contains direct gateway buttons to the Customer Profiler (`Manage Customers`), order reservation logic (`Manage Bookings`), and the global accounting tracker (`Customer Payments`).
+2. **Flights & Logistics:** Oversees fleet infrastructure, scheduling, and personnel allocation. This panel manages the global airline roster (`Flight Schedule`), aviator profiles (`Manage Pilots`), fleet tracking records (`Manage Aircraft`), airport vectors (`Flight Destinations`), and the active operator relationship matrix (`Flight Operations`).
+3. **Packages & Agents:** Directs the promotional bundling and hospitality structures of the enterprise. It controls complex vacation package builders (`Travel Packages`), target locations (`Package Destinations`), partner accommodation registries (`Hotel Management`), and company travel representative profiles (`Travel Agents`).
+
+##### System Navigation & Control Actions:
+* **Open Reports & Advanced Actions Dashboard:** A prominent, full-width action button that transitions the administrator into the backend analytics console, custom script fields, stored procedures, and function triggers.
+* **Back to Role Selection:** A safe session navigation widget that exits the administrator command hub and securely returns the user to the gateway access screen.
+
+![Manager Dashboard Screen](DBProject325710218_325772598/Stage5/Screenshots/Screenshot%202026-06-17%20230607.png)
+
+#### 1. Customers & Bookings Core Modules
+
+This subsection details the three fundamental data management panels that comprise the first operational column of the Manager Dashboard. Built upon a versatile, single-inheritance template (`generic_crud_screen.py`), these interfaces provide a standardized layout for complete database CRUD (Create, Read, Update, Delete) transactions:
+
+##### A. Customer Directory Window
+* **Interface Overview:** This administrative table window displays the global customer registry of the enterprise. It organizes and tracks primary profile attributes including a unique Customer ID, First Name, Last Name, Phone Number, Email Address, Country, Passport Number, and Birth Date.
+* **Control Triggers:** The user can query specific records instantly using the top-level string filter box (`Find & Focus`). Colored action buttons at the base handle record modifications: adding new clients (triggering automatic serial ID increments), updating chosen records (safely blocking mutations to the unique Primary Key), and a safe deletion utility fortified with constraint-handling logic to prevent database exceptions (such as blocking a client's removal if they have active bookings).
+
+![Customer Directory Screen](DBProject325710218_325772598/Stage5/Screenshots/Screenshot%202026-06-17%20232543.png)
+
+---
+
+##### B. Booking Management Window
+* **Interface Overview:** This view monitors the master ledger of all flight and travel package operations processed by the company.
+* **Abstract Key Masking (Constraint Hiding):** In strict compliance with project guidelines requiring that underlying system foreign keys and numeric identifiers remain hidden from view, this window implements an elegant abstraction layer. By evaluating multi-table `LEFT JOIN` operations at runtime, raw integers are translated into clear, human-readable data: the customer's full string name instead of a numeric key, a literal flight itinerary showing departure and landing vectors paired with a scheduling timestamp (e.g., `Barcelona → Toronto | 2026-06-16`), alongside explicit package names, transaction balances, and total traveler volumes.
+
+![Booking Management Screen](DBProject325710218_325772598/Stage5/Screenshots/Screenshot%202026-06-17%20232555.png)
+
+---
+
+##### C. Payment Management Window
+* **Interface Overview:** This operational registry controls accounting transactions tied to system orders.
+* **Data Fields:** The display grid charts the internal Payment ID, the selected transactional medium (such as PayPal, Credit Card, or Cash), the precise financial amount, the chronological date of processing, and the current clearance status. This permits the administrator to monitor operational revenue, alter accounting parameters, and handle financial entries with immediate transactional commits to the server.
+
+![Payment Management Screen](DBProject325710218_325772598/Stage5/Screenshots/Screenshot%202026-06-17%20232607.png)
+
+#### 2. Flights & Logistics Core Modules
+
+This subsection details the five administrative control panels that comprise the operational backbone of the Manager Dashboard. These interfaces oversee air fleet infrastructure, pilot rosters, geographical data, and real-time scheduling:
+
+##### A. Flight Management Window
+* **Interface Overview:** This window displays the centralized global flight schedule of the company. The grid keeps track of core operational timelines, including unique Flight IDs, exact departure dates and times, and expected arrival dates and times.
+* **Abstract Key Masking (Constraint Hiding):** In strict compliance with project specifications requiring that low-level foreign keys be concealed from the user interface, relational data is dynamically mapped to clear textual definitions. The screen renders full aircraft names (`Aircraft Type`), geographical origin boundaries (`Origin`), clear landing endpoints (`Final Destination`), and the contracted partner carrier (`Airline`).
+
+![Flight Management Screen](DBProject325710218_325772598/Stage5/Screenshots/Screenshot%202026-06-17%20232620.png)
+
+---
+
+##### B. Pilot Management Window
+* **Interface Overview:** This workspace acts as the master directory for the enterprise's authorized cockpit crews.
+* **Data Fields & Management:** Each profile tracks an internal Pilot ID, Full Name, verified Phone number, active License Number, total Years of Experience, and current deployment status (e.g., Active, Inactive, On Leave), enabling rapid workforce adjustments.
+
+![Pilot Management Screen](DBProject325710218_325772598/Stage5/Screenshots/Screenshot%202026-06-17%20232630.png)
+
+---
+
+##### C. Aircraft Fleet Management Window
+* **Interface Overview:** This interface supervises the mechanical fleet and asset registry of the aviation network.
+* **Data Fields & Management:** The display structure inventories the unique Aircraft ID, maximum seating capacity (`Seat Count`), manufacturing aerospace firm (`Aircraft Type`), production year, and exact commercial model layout (e.g., `787-9 Dreamliner`).
+
+![Aircraft Fleet Management Screen](DBProject325710218_325772598/Stage5/Screenshots/Screenshot%202026-06-17%20232642.png)
+
+---
+
+##### D. Destination Management Window
+* **Interface Overview:** This registry manages the structural geographic nodes and global route map of the enterprise.
+* **Data Fields & Management:** The database grid lists unique Destination IDs, brief travel overviews (`Description`), standard City labels, and sovereign Country data. This table serves as a foundational entity referenced by both flight vectors and custom vacation packages.
+
+![Destination Management Screen](DBProject325710218_325772598/Stage5/Screenshots/Screenshot%202026-06-17%20232654.png)
+
+---
+
+##### E. Flight Operations Relationship Bridge
+* **Interface Overview:** This specialized screen monitors the underlying cross-reference intersection table (Many-to-Many relationship) matching aviators to specific flight legs.
+* **Abstract Key Masking Enforcement:** As strictly mandated, this bridge interface maps complex intersection rows entirely using clear text descriptors without relying on raw integer IDs. The `Pilot` column presents a concatenated string of name, status, and credentials, while the `Flight` column displays the full routing path alongside its distinct scheduling timestamp (e.g., `Rome → Dubai | 2027-03-03 04:02:15`).
+
+![Flight Operations Screen](DBProject325710218_325772598/Stage5/Screenshots/Screenshot%202026-06-17%20232707.png)
+
+#### 3. Packages & Agents Core Modules
+
+This subsection details the four administrative control panels that comprise the third operational column of the Manager Dashboard. These interfaces handle the enterprise's promotional vacation bundling, partner hospitality networks, and travel representative profiles:
+
+##### A. Travel Package Management Window
+* **Interface Overview:** This workspace tracks the active catalog of promotional travel bundles. The grid charts primary package records, including unique Package IDs, Package Names, explicit start and end dates, and base pricing structures.
+* **Abstract Key Masking (Constraint Hiding):** In strict compliance with project constraints requiring that raw database foreign keys remain hidden from users, the Hotel and Flight fields (`Hotel & Location` and `Linked Flight Route`) are completely abstracted. They dynamically display human-readable text labels or proper default markers instead of showing raw integer keys.
+
+![Travel Package Management Screen](DBProject325710218_325772598/Stage5/Screenshots/Screenshot%202026-06-17%20232721.png)
+
+---
+
+##### B. Package Destinations Relationship Bridge
+* **Interface Overview:** This cross-reference interface displays the active junction table mapping specific destination nodes to their respective promotional travel packages.
+* **Abstract Key Masking Enforcement:** As explicitly mandated by the system requirements, this layout routes and maps intersection rows using fully concatenated text descriptors rather than raw database IDs. The `Package` column renders a detailed string containing the package name, date boundaries, and price (e.g., `Acoustic Guitar | 2026-06-17 - 2026-06-24 | $10.00`), while the `Destination` column translates the foreign key into a clear City and Country string (e.g., `Busdi, Philippines`).
+
+![Package Destinations Screen](DBProject325710218_325772598/Stage5/Screenshots/Screenshot%202026-06-17%20232738.png)
+
+---
+
+##### C. Hotels Management Window
+* **Interface Overview:** This database grid supervises partner accommodations and lodging facilities established across international sectors.
+* **Data Fields & Management:** The display structure registers the distinct Hotel ID, commercial Hotel Name, star Rating, Price Per Night, and geographic location boundaries (`Location`), enabling quick pricing updates and inventory modifications.
+
+![Hotels Management Screen](DBProject325710218_325772598/Stage5/Screenshots/Screenshot%202026-06-17%20232750.png)
+
+---
+
+##### D. Travel Agents Directory Window
+* **Interface Overview:** This terminal dashboard indexes authorized sales representatives and enterprise personnel profiles.
+* **Data Fields & Management:** The centralized table lists the internal Agent ID, First Name, Last Name, professional Email Address, and verified Phone Number, allowing administrators to execute rapid filters and update staff files seamlessly.
+
+![Travel Agents Directory Screen](DBProject325710218_325772598/Stage5/Screenshots/Screenshot%202026-06-17%20232759.png)
+
+#### 4. Reports, Functions & Procedures Console View
+
+The Advanced Actions Dashboard serves as the central analytical command suite and transaction audit module of the system. This dedicated interface unifies all business-logic scripts, complex PostgreSQL stored procedures, custom functions, and operational logging under a single control board. The window utilizes a scrollable left-hand control column for query selection, paired with an instructional main dashboard layout engineered to demonstrate active database state changes step-by-step.
+
+##### A. Parametric Business Queries Panel
+* **Automated Data Retrieval:** As highlighted in the initial catalog view (`Screenshot 2026-06-17 232923.png`), the interface hosts 8 pre-compiled, highly optimized `SELECT` queries executable with one-click triggers (e.g., *Customers Flying to London in 2027*, *Experienced Active Boeing Pilots*, and *Most Profitable Customer Countries*).
+* **Dynamic Parameter Ingestion:** Specific data filters accept input variables at runtime, such as the *Pilot Workload by Month* module, which prompts the user for a calendar month integer (1–12) before executing relational aggregation functions against the server.
+
+![Business Queries Screen](DBProject325710218_325772598/Stage5/Screenshots/Screenshot%202026-06-17%20232923.png)
+
+---
+
+##### B. Stored Database Functions & Procedures Execution Engine
+* **Stored Functions Console:** Documented within the secondary terminal view (`Screenshot 2026-06-17 232937.png`), this engine triggers procedural database logic, such as compiling the comprehensive *Customer Booking Summary Report* for an inputted ID or invoking the *High Value Booking Finder* with real-time currency floor boundaries.
+* **Stored Procedures & Batch Mutators:** Controls state-changing database adjustments (such as the *Auto-Assign Agents to Waiting Bookings* batch process and the automated hotel price adjustment wizard). These procedures utilize input fields limiting batch sizes (`Max rows to process`), ensuring a controlled, testable comparison layout.
+
+![Functions and Procedures Screen](DBProject325710218_325772598/Stage5/Screenshots/Screenshot%202026-06-17%20232937.png)
+
+---
+
+##### C. Custom SQL Shell & Active Transaction Audit Logging
+* **Safe Custom Manager Query Wrapper:** As shown in the final interface frame (`Screenshot 2026-06-17 232957.png`), administrators can author custom raw `SELECT` statements inside a direct text area box. The execution pipeline securely enforces read-only isolation, blocking data manipulation or structural drops to guarantee schema integrity.
+* **Active Audit & Verification Controls:** Located at the base of the control column, dedicated monitoring triggers extract live diagnostic evidence straight from the database logging system. This provides immediate visibility into the `program_log` and the `customer_summary_history` tables, delivering proof of successful transactional audits and structural modification logs.
+
+![Custom Shell and Audit Screen](DBProject325710218_325772598/Stage5/Screenshots/Screenshot%202026-06-17%20232957.png)
+
+

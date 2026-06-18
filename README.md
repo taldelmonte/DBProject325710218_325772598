@@ -36,9 +36,9 @@ Submitted by Tal Delmonte and Tamar Levenstein.
 - [Database Triggers and Constraints Enforcement](#database-triggers-and-constraints-enforcement)
 
 [Phase 5: Graphical User Interface (GUI)](#phase-5-graphical-user-interface-gui)
--   [Application Execution Instructions](#1-application-execution-instructions)
--   [Implementation Methodology and Development Tools](#2-implementation-methodology-and-development-tools)
--   [Application Screenshots and Functional Breakdown](#3-application-screenshots-and-functional-breakdown)
+-   [Application Execution Instructions](#application-execution-instructions)
+-   [Implementation Methodology and Development Tools](#implementation-methodology-and-development-tools)
+-   [Application Screenshots and Functional Breakdown](#application-screenshots-and-functional-breakdown)
 
 
 ## Phase 1: Design and Build the Database

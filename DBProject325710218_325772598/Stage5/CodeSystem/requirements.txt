@@ -1,2 +1,0 @@
-customtkinter
-psycopg2-binary

@@ -922,45 +922,25 @@ The **SkyBound Aviation & Travel Management System** is an advanced enterprise l
 The system provides a unified interface split into two primary paradigms: a personalized client-facing web portal and a comprehensive administration command center. This ensures data integrity, minimizes operational complexity, and facilitates robust real-time auditing.
 
 #### Critical Prerequisites
-Before executing the application, choose one of the following deployment paths depending on your local environment:
-
-#### Option A: Traditional Local Execution
+Before executing the application, ensure that the following baseline components are correctly configured and active:
 1. **Active Database Instance:** A local or remote PostgreSQL server (v15+) must be running, housing all database schemas, relational tables, functions, triggers, and procedures compiled in prior phases.
 2. **Credential Synchronization:** Open the configuration script 📜 **[View `database.py`](DBProject325710218_325772598/Stage5/CodeSystem/database.py)** and manually adapt the macro parameters (`DB_NAME`, `DB_USER`, and `DB_PASSWORD`) to align with your active pgAdmin configuration.
-3. **Library Dependencies:** Open your terminal and install the core vector rendering and transaction pipeline extensions by executing:
+3. **Library Dependencies:** Open your terminal and install the required Python libraries by running:
+3. **Library Dependencies:** Open your terminal and install the required Python libraries by running:
+
 ```bash
-   pip install customtkinter psycopg2-binary
-```
-
-#### Option B: Isolated Docker Deployment
-If you prefer to run the entire stack (including both the database instance and the frontend application) within an isolated containerized environment without local Python or PostgreSQL installations:
-
-* **Active Container Daemon:** Ensure that **Docker Desktop** is installed and running on your system.
-* **Pre-configured Orchestration:** All port mappings, credentials, and dependency structures are pre-synchronized within the deployment configuration files.
-
+pip install customtkinter psycopg2-binary
+ ```
 #### Execution and Navigation Workflow
-The platform is hierarchically structured and can be launched via two alternative methods depending on your selected prerequisite path:
+Execution and Navigation Workflow
+The platform is hierarchically structured and must always be launched from the main initialization script 📜 **[View `main.py`](DBProject325710218_325772598/Stage5/CodeSystem/main.py)**. Run the following command inside your environment terminal:
 
-##### Running via Option A (Native Environment)
-The system must always be launched from the main initialization script 📜 **[View `main.py`](DBProject325710218_325772598/Stage5/CodeSystem/main.py)**. Run the following command inside your environment terminal:
-```bash
+Bash
 python main.py
 
-##### Running via Option B (Docker Desktop)
-To automatically orchestrate, build, and launch the unified application containers, open your terminal and run:
-
-```bash
-cd Stage5/CodeSystem
-docker-compose up --build
-```
----
-
 Upon launching, the system displays a secure gatekeeper interface (Role Selection Screen). Users can branch into two isolated pathways:
-
-* **Customer Portal:** Tailored explicitly for customer operations. Authenticate using an existing integer key (e.g., 1) to browse packages, book single flights, or audit order histories.
-* **Manager Dashboard:** Grants full data administration access. Allows database administrators to manage tables, trigger batch processes, or evaluate analytical indicators.
-
----
+Customer Portal: Tailored explicitly for customer operations. Authenticate using an existing integer key (e.g., 1) to browse packages, book single flights, or audit order histories.
+Manager Dashboard: Grants full data administration access. Allows database administrators to manage tables, trigger batch processes, or evaluate analytical indicators.
 
 #### What the Customer Sees (Customer Portal):
 * **Personal Profile Panel:** Displays the authenticated customer's profile data (Full Name, Phone, Email, Country, and Passport Number) fetched directly from the database.
@@ -969,17 +949,14 @@ Upon launching, the system displays a secure gatekeeper interface (Role Selectio
 * **Live Booking Ledger:** A centralized personal summary table tracking all the customer's historical and active bookings, flight destinations, vacation packages, and their live payment statuses.
 
 #### What the Manager Sees (Manager Dashboard):
-
-##### Data Administration Tables (Full CRUD Operations) split into 3 distinct categories:
-* **Customers & Bookings:** Full management of customer profiles, booking schedules (featuring automated ID increments and safe constraint deletion), and global customer payment transactions.
-* **Flights & Logistics:** Full management of flight routes, pilot records, active fleet aircraft, destination airports, and the flight operations relationship bridge table.
-* **Packages & Agents:** Full management of promotional travel packages, package destination tracking, hotel registries, and professional travel agent profiles.
-
-##### Advanced Reports, Functions, and Procedures Control Center:
-* **Business Queries:** Execution of complex relational and parameterized analytical queries at the click of a button, guided by dynamic parameter input cards featuring italicized help notations.
-* **Functions:** Triggering of advanced analytical logic (utilizing explicit cursors) that dynamically processes metrics like customer monetary distributions or high-value sales indicators.
-* **Procedures:** Batch processing modules that actively update transaction entries or auto-assign workflows, showing a real-time, side-by-side data grid comparison ("Old Price vs. New Price") alongside integrated `program_log` audit trails.
-
+* **Data Administration Tables (Full CRUD Operations) split into 3 distinct categories:**
+  1. **Customers & Bookings:** Full management of customer profiles, booking schedules (featuring automated ID increments and safe constraint deletion), and global customer payment transactions.
+  2. **Flights & Logistics:** Full management of flight routes, pilot records, active fleet aircraft, destination airports, and the flight operations relationship bridge table.
+  3. **Packages & Agents:** Full management of promotional travel packages, package destination tracking, hotel registries, and professional travel agent profiles.
+* **Advanced Reports, Functions, and Procedures Control Center:**
+  * **Business Queries:** Execution of complex relational and parameterized analytical queries at the click of a button, guided by dynamic parameter input cards featuring italicized help notations.
+  * **Functions:** Triggering of advanced analytical logic (utilizing explicit cursors) that dynamically processes metrics like customer monetary distributions or high-value sales indicators.
+  * **Procedures:** Batch processing modules that actively update transaction entries or auto-assign workflows, showing a real-time, side-by-side data grid comparison ("Old Price vs. New Price") alongside integrated `program_log` audit trails.
 
 ### Implementation Methodology and Development Tools
 

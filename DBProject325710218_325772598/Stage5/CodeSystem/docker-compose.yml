@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    container_name: skybound_db
+    environment:
+      POSTGRES_DB: SkyBound
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: your_actual_password   # <--- הסיסמה האמיתית שלך
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: skybound_app
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=db
+      - DB_NAME=SkyBound
+      - DB_USER=postgres
+      - DB_PASSWORD=your_actual_password   # <--- אותה סיסמה בדיוק גם כאן
+      - DISPLAY=${DISPLAY}
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+
+volumes:
+  postgres_data:
